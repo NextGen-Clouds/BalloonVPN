@@ -32,13 +32,16 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -49,12 +52,12 @@ import com.balloonvpn.core.designsystem.buddy.rememberPicture
 import com.balloonvpn.core.designsystem.buddy.rememberSeconds
 import com.balloonvpn.core.designsystem.icon.BalloonIcons
 import com.balloonvpn.core.designsystem.theme.Balloon
-import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
+import kotlinx.coroutines.launch
 
 internal val coinFrames = listOf(
     R.drawable.prop_coin_00, R.drawable.prop_coin_01, R.drawable.prop_coin_02, R.drawable.prop_coin_03, R.drawable.prop_coin_04, R.drawable.prop_coin_05,
@@ -187,8 +190,8 @@ fun Chest(open: Boolean, modifier: Modifier = Modifier) {
 /** Digits roll when the number changes. */
 @Composable
 fun RollingText(text: String, style: TextStyle, modifier: Modifier = Modifier, color: Color = Balloon.colors.text) {
-    if (Balloon.motion.reduced) return Text(text, modifier, style = style, color = color, maxLines = 1)
-    Row(modifier.clearAndSetSemantics { contentDescription = text }) {
+    if (Balloon.motion.reduced) return Text(text, modifier.fitWidth(), style = style, color = color, maxLines = 1, softWrap = false)
+    Row(modifier.fitWidth().clearAndSetSemantics { contentDescription = text }) {
         androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
             Row {
                 text.forEachIndexed { i, ch ->
@@ -201,6 +204,15 @@ fun RollingText(text: String, style: TextStyle, modifier: Modifier = Modifier, c
                 }
             }
         }
+    }
+}
+
+/** Makes one line smaller when it has no room, instead of cutting a number in half. */
+fun Modifier.fitWidth(): Modifier = layout { content, limits ->
+    val line = content.measure(limits.copy(minWidth = 0, maxWidth = Constraints.Infinity))
+    val shrink = if (limits.hasBoundedWidth && line.width > limits.maxWidth) limits.maxWidth / line.width.toFloat() else 1f
+    layout((line.width * shrink).toInt().coerceAtLeast(limits.minWidth), line.height) {
+        line.placeWithLayer(0, 0) { scaleX = shrink; scaleY = shrink; transformOrigin = TransformOrigin(0f, .5f) }
     }
 }
 

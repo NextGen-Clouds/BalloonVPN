@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -81,10 +82,14 @@ fun BalloonButton(
         modifier
             .alpha(if (enabled) 1f else .42f)
             .drawBehind {
-                if (lit) drawOval(
-                    Brush.radialGradient(listOf(c.primary.copy(alpha = if (c.dark) .34f else .26f), Color.Transparent), Offset(size.width / 2, size.height), size.width * .5f),
-                    Offset(size.width * .02f, size.height * .45f), androidx.compose.ui.geometry.Size(size.width * .96f, size.height * .95f),
-                )
+                if (lit) {
+                    // a round light pressed flat, so that it fades out on every side
+                    val middle = Offset(size.width / 2, size.height * .9f)
+                    val wide = size.width * .54f
+                    scale(1f, size.height * .72f / wide, middle) {
+                        drawCircle(Brush.radialGradient(listOf(c.primary.copy(alpha = if (c.dark) .5f else .38f), c.primary.copy(alpha = if (c.dark) .16f else .12f), Color.Transparent), middle, wide), wide, middle)
+                    }
+                }
             }
             .tap(enabled = enabled && !loading, onClick = onClick)
             .clip(shape)

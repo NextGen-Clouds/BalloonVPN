@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -279,3 +280,7 @@ fun Note(text: String, modifier: Modifier = Modifier, icon: ImageVector = Balloo
         if (action != null) Text(action, Modifier.tap(onClick = onAction).padding(6.dp), style = Balloon.type.secondary.copy(fontWeight = FontWeight.Bold), color = color)
     }
 }
+
+/** A phone too thin for everything a normal one shows in a row. */
+val narrow: Boolean
+    @Composable get() = LocalWindowInfo.current.containerDpSize.width < 360.dp

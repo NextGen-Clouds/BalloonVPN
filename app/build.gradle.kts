@@ -90,4 +90,8 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.hilt.viewmodel)
     implementation(libs.kotlinx.serialization.json)
+
+    testImplementation(libs.hilt.testing)
+    testImplementation(libs.kotlinx.coroutines.test)
+    kspTest(libs.hilt.compiler)
 }

@@ -6,6 +6,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -117,8 +118,9 @@ fun WalletScreen(model: WalletViewModel = hiltViewModel()) {
         GradientCard {
             Column(Modifier.padding(20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Wordmark(Modifier.weight(1f), size = 17.sp, mark = true, color = Color.White)
-                    DemoTag()
+                    Wordmark(size = 17.sp, mark = true, color = Color.White, accent = Color(0xFF8FC4FF))
+                    Spacer(Modifier.weight(1f))
+                    DemoTag(color = Color(0xFFFFD36A))
                 }
                 Text(stringResource(R.string.wallet_balance), Modifier.padding(top = 26.dp), style = Balloon.type.secondary, color = Color(0xFFC3D2F5))
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

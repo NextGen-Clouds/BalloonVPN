@@ -200,15 +200,16 @@ fun Buddy(
         }
     }
 
-    val worn = remember(style, mood) { worn(mood, style) }
-    val layers = remember(style.outfit, worn) { layers(style.outfit, worn) }
+    val dressed = remember(style) { style.known() }
+    val worn = remember(dressed, mood) { worn(mood, dressed) }
+    val layers = remember(dressed.outfit, worn) { layers(dressed.outfit, worn) }
     val pictures = rememberPictures(layers)
-    val prop = prop(mood, style)
+    val prop = prop(mood, dressed)
     val propPicture = prop?.let { rememberPicture(it) }
     val seconds = rememberSeconds(moving)
     val path = remember { Path() }
     val shadowColor = if (Balloon.colors.dark) Color(0xFF02030A) else Color(0xFF3B4A73)
-    val outfit = style.outfit
+    val outfit = dressed.outfit
 
     Canvas(modifier.aspectRatio(1f)) {
         val ready = pictures ?: return@Canvas
@@ -217,7 +218,8 @@ fun Buddy(
 }
 
 /** Buddy as one still picture, for places Compose cannot draw in: widgets and notifications. */
-fun buddyPicture(resources: Resources, mood: BuddyMood, style: BuddyStyle, size: Int): Bitmap {
+fun buddyPicture(resources: Resources, mood: BuddyMood, wanted: BuddyStyle, size: Int): Bitmap {
+    val style = wanted.known()
     val pose = pose(mood)
     val worn = worn(mood, style)
     val images = layers(style.outfit, worn).associateWith { BuddyImages.decode(resources, it) }
@@ -236,8 +238,15 @@ private class Joints(val bend: Float, val lift: Float, val left: Float, val righ
 /** The shape of the eyes, on the way from one to another. */
 private class Look(val from: FloatArray, val to: FloatArray, val morph: Float, val lids: Float)
 
+private val propOccasions = setOf("yalda", "balloonday")
+
+/** Leaves out what this version of the app has no picture for, such as a new outfit the backend already sells. */
+private fun BuddyStyle.known() = BuddyStyle(
+    outfit.takeIf { "base_$it" in BuddyRig.parts } ?: "classic", accessory?.takeIf { "acc_$it" in BuddyRig.parts }, occasion?.takeIf { it in propOccasions || "acc_$it" in BuddyRig.parts },
+)
+
 private fun worn(mood: BuddyMood, style: BuddyStyle): List<String> {
-    val hat = style.occasion?.takeIf { it != "yalda" && it != "balloonday" }
+    val hat = style.occasion?.takeIf { it !in propOccasions }
     return buildList {
         if (style.outfit == "ninja") add("headband")
         style.accessory?.takeIf { hat == null || it !in setOf("cap", "crown") }?.let(::add)

@@ -8,6 +8,8 @@ tasks.withType<Test>().configureEach {
     systemProperty("roborazzi.test.record", "true")
     systemProperty("pictures", layout.buildDirectory.dir("pictures").get().asFile.path)
     maxHeapSize = "2g"
+    // each needs more than one core and up to two gigabytes
+    maxParallelForks = if (Runtime.getRuntime().availableProcessors() >= 4) 2 else 1
 }
 
 dependencies {

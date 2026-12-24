@@ -65,6 +65,8 @@ import com.balloonvpn.core.designsystem.component.RollingText
 import com.balloonvpn.core.designsystem.component.Segments
 import com.balloonvpn.core.designsystem.component.Skeleton
 import com.balloonvpn.core.designsystem.component.Sparkline
+import com.balloonvpn.core.designsystem.component.fitWidth
+import com.balloonvpn.core.designsystem.component.narrow
 import com.balloonvpn.core.designsystem.component.sky
 import com.balloonvpn.core.designsystem.component.tap
 import com.balloonvpn.core.designsystem.icon.BalloonIcons
@@ -160,16 +162,16 @@ private fun Header(state: HomeState) {
     Row(Modifier.fillMaxWidth().padding(top = 6.dp).heightIn(min = 60.dp), verticalAlignment = Alignment.CenterVertically) {
         val account = stringResource(R.string.home_profile)
         BuddyAvatar(46.dp, Modifier.semantics { contentDescription = account }.tap(shrink = .92f) { nav.tab(MainTab.PROFILE) }, LocalBuddyStyle.current)
-        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+        Column(Modifier.weight(1f).padding(horizontal = if (narrow) 8.dp else 12.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     state.name?.let { stringResource(R.string.home_hello, it) } ?: stringResource(R.string.home_hello_guest),
                     Modifier.weight(1f, fill = false), style = Balloon.type.section, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
-                if (state.vip) Pill(stringResource(Ui.string.tier_vip), c.gold)
+                if (state.vip && !narrow) Pill(stringResource(Ui.string.tier_vip), c.gold)
             }
             if (LocalDemo.current.enabled) {
-                Text(stringResource(R.string.demo_note), Modifier.tap(shrink = 1f) { nav.go(Route.DemoPanel) }, style = Balloon.type.caption, color = c.gold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.demo_note), Modifier.tap(shrink = 1f) { nav.go(Route.DemoPanel) }.fitWidth(), style = Balloon.type.caption, color = c.gold, maxLines = 1, softWrap = false)
             }
         }
         if (state.signedIn) {

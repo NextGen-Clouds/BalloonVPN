@@ -43,18 +43,18 @@ val BalloonMark: ImageVector by lazy {
 
 /** "BalloonVPN" as the brand writes it, from left to right in both languages. */
 @Composable
-fun Wordmark(modifier: Modifier = Modifier, size: TextUnit = 28.sp, mark: Boolean = false, color: Color = Balloon.colors.text) {
+fun Wordmark(modifier: Modifier = Modifier, size: TextUnit = 28.sp, mark: Boolean = false, color: Color = Balloon.colors.text, accent: Color = Balloon.colors.primary2) {
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(
             modifier.clearAndSetSemantics { contentDescription = "BalloonVPN" },
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (mark) Icon(BalloonMark, null, Modifier.size((size.value * 1.15f).dp), tint = Balloon.colors.primary2)
+            if (mark) Icon(BalloonMark, null, Modifier.size((size.value * 1.15f).dp), tint = accent)
             Text(
                 buildAnnotatedString {
                     append("Balloon")
-                    withStyle(SpanStyle(color = Balloon.colors.primary2)) { append("VPN") }
+                    withStyle(SpanStyle(color = accent)) { append("VPN") }
                 },
                 style = Balloon.type.wordmark.copy(fontSize = size, fontStyle = FontStyle.Italic),
                 color = color,

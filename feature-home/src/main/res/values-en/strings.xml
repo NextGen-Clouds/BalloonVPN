@@ -49,7 +49,7 @@
     <string name="sub_see_plans">See plans</string>
     <string name="sub_trial">Free trial</string>
     <string name="offline_note">You\'re offline. This is the last saved information.</string>
-    <string name="demo_note">Demo · simulated connection</string>
+    <string name="demo_note">Simulated demo</string>
     <string name="mode_title">Connection mode</string>
     <string name="mode_smart_text">A balance of speed, stability and battery</string>
     <string name="mode_gaming_text">Low ping and jitter for games</string>

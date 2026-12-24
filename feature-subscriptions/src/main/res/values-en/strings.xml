@@ -10,7 +10,7 @@
     <string name="subs_refreshed">Your plans are up to date</string>
     <string name="subs_stale">This is saved information and may be out of date</string>
     <string name="sub_use">Use this plan</string>
-    <string name="sub_using">This is the plan in use</string>
+    <string name="sub_using">In use now</string>
     <string name="sub_activated">You now connect with %s</string>
     <string name="sub_rename">Rename</string>
     <string name="sub_rename_text">Give it a name you\'ll recognise</string>

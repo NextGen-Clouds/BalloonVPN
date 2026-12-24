@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -41,6 +42,7 @@ import com.balloonvpn.core.designsystem.component.Ring
 import com.balloonvpn.core.designsystem.component.Segments
 import com.balloonvpn.core.designsystem.component.SkeletonList
 import com.balloonvpn.core.designsystem.component.StatePanel
+import com.balloonvpn.core.designsystem.component.fitWidth
 import com.balloonvpn.core.designsystem.icon.BalloonIcons
 import com.balloonvpn.core.designsystem.theme.Balloon
 import com.balloonvpn.core.domain.Load
@@ -74,7 +76,7 @@ fun UsageScreen(id: String, model: UsageViewModel = hiltViewModel()) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Ring(sub.remainingFraction, Modifier.size(216.dp), stroke = 18.dp) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(f.size(sub.remaining), style = Balloon.type.title.copy(fontSize = 28.sp))
+                    Text(f.size(sub.remaining), Modifier.widthIn(max = 146.dp).fitWidth(), style = Balloon.type.title.copy(fontSize = 28.sp), maxLines = 1, softWrap = false)
                     Text(stringResource(R.string.usage_left), style = Balloon.type.secondary, color = c.text2)
                     Text(stringResource(Ui.string.sub_left_of, f.percent((sub.remainingFraction * 100).roundToInt()), f.size(sub.total)), style = Balloon.type.caption, color = c.text3)
                 }

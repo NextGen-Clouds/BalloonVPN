@@ -4,8 +4,10 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -101,8 +103,8 @@ fun ReferralScreen(model: ClubViewModel = hiltViewModel()) {
             BalloonButton(stringResource(R.string.ref_share), { context.shareText(share) }, Modifier.fillMaxWidth(), icon = BalloonIcons.Share, compact = true)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) { CoinPicture(18.dp); Text(stringResource(R.string.ref_each, f.n(r.coinsPerFriend)), style = Balloon.type.caption, color = c.gold) }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Count(R.string.ref_invited, r.invited, Modifier.weight(1f)); Count(R.string.ref_joined, r.joined, Modifier.weight(1f)); Count(R.string.ref_bought, r.purchases, Modifier.weight(1f)); Count(R.string.ref_earned, r.earned, Modifier.weight(1f), c.gold)
+        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Count(R.string.ref_invited, r.invited, Modifier.weight(1f).fillMaxHeight()); Count(R.string.ref_joined, r.joined, Modifier.weight(1f).fillMaxHeight()); Count(R.string.ref_bought, r.purchases, Modifier.weight(1f).fillMaxHeight()); Count(R.string.ref_earned, r.earned, Modifier.weight(1f).fillMaxHeight(), c.gold)
         }
         SectionTitle(stringResource(R.string.ref_history))
         if (r.entries.isEmpty()) Text(stringResource(R.string.ref_empty), style = Balloon.type.secondary, color = c.text2)

@@ -49,7 +49,7 @@
     <string name="sub_see_plans">مشاهده پلن‌ها</string>
     <string name="sub_trial">تست رایگان</string>
     <string name="offline_note">آفلاینی. آخرین اطلاعات ذخیره‌شده رو می‌بینی.</string>
-    <string name="demo_note">نسخه‌ی نمایشی · اتصال شبیه‌سازی‌شده</string>
+    <string name="demo_note">نسخه‌ی شبیه‌سازی‌شده</string>
     <string name="mode_title">حالت اتصال</string>
     <string name="mode_smart_text">تعادل سرعت، پایداری و باتری</string>
     <string name="mode_gaming_text">پینگ و نوسان کم برای بازی</string>

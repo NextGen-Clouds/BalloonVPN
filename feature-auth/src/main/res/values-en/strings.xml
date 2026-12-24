@@ -6,9 +6,9 @@
     <string name="login_phone_hint">09120000000</string>
     <string name="login_email">Email</string>
     <string name="login_send">Send me a code</string>
-    <string name="login_telegram">Continue with Telegram</string>
-    <string name="login_with_email">Continue with email</string>
-    <string name="login_with_phone">Continue with mobile</string>
+    <string name="login_telegram">Telegram</string>
+    <string name="login_with_email">Email</string>
+    <string name="login_with_phone">Mobile</string>
     <string name="login_link">I have a subscription link</string>
     <string name="login_guest">Continue as a guest</string>
     <string name="login_trial">Free trial</string>

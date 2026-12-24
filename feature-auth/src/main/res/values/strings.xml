@@ -6,9 +6,9 @@
     <string name="login_phone_hint">09120000000</string>
     <string name="login_email">ایمیل</string>
     <string name="login_send">دریافت کد ورود</string>
-    <string name="login_telegram">ورود با تلگرام</string>
-    <string name="login_with_email">ورود با ایمیل</string>
-    <string name="login_with_phone">ورود با موبایل</string>
+    <string name="login_telegram">تلگرام</string>
+    <string name="login_with_email">ایمیل</string>
+    <string name="login_with_phone">موبایل</string>
     <string name="login_link">لینک اشتراک دارم</string>
     <string name="login_guest">ورود به عنوان مهمان</string>
     <string name="login_trial">تست رایگان</string>

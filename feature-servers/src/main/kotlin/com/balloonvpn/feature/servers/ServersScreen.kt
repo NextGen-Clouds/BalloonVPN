@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -68,6 +69,7 @@ import com.balloonvpn.core.designsystem.component.SkeletonList
 import com.balloonvpn.core.designsystem.component.StatePanel
 import com.balloonvpn.core.designsystem.component.Tick
 import com.balloonvpn.core.designsystem.component.ToastKind
+import com.balloonvpn.core.designsystem.component.narrow
 import com.balloonvpn.core.designsystem.component.sky
 import com.balloonvpn.core.designsystem.component.tap
 import com.balloonvpn.core.designsystem.icon.BalloonIcons
@@ -163,11 +165,10 @@ private fun ServerList(
                     ),
                     state.filter, model::filter,
                 )
+                val tested = state.testing?.let { stringResource(R.string.test_running, f.percent((it * 100).toInt())) } ?: stringResource(R.string.test_last, f.ago(state.lastTest, now))
+                if (narrow) Text(tested, style = Balloon.type.caption, color = c.text2)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(
-                        state.testing?.let { stringResource(R.string.test_running, f.percent((it * 100).toInt())) } ?: stringResource(R.string.test_last, f.ago(state.lastTest, now)),
-                        Modifier.weight(1f), style = Balloon.type.caption, color = c.text2,
-                    )
+                    if (narrow) Spacer(Modifier.weight(1f)) else Text(tested, Modifier.weight(1f), style = Balloon.type.caption, color = c.text2)
                     if (state.testing != null) BalloonButton(stringResource(R.string.test_stop), model::stop, kind = ButtonKind.QUIET, compact = true)
                     else BalloonButton(stringResource(R.string.test_all), model::test, kind = ButtonKind.SOFT, compact = true, icon = BalloonIcons.Gauge, enabled = state.online)
                     IconTap(BalloonIcons.Refresh, stringResource(R.string.servers_refresh), model::refresh, enabled = busy == null)
@@ -234,7 +235,7 @@ private fun CountryCard(
             Column(Modifier.weight(1f)) {
                 Text(name, style = Balloon.type.body.copy(fontWeight = FontWeight.Bold), maxLines = 1)
                 val load = group.load?.let { " · " + stringResource(R.string.load, f.percent(it)) }.orEmpty()
-                Text(f.plural(Ui.plurals.servers, group.servers.size) + load, style = Balloon.type.caption, color = c.text2, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(f.plural(Ui.plurals.servers, group.servers.size) + load, style = Balloon.type.caption, color = c.text2, maxLines = if (narrow) 2 else 1, overflow = TextOverflow.Ellipsis)
             }
             Column(horizontalAlignment = Alignment.End) {
                 if (group.reach == Reach.ONLINE) {

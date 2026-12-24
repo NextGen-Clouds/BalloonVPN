@@ -184,8 +184,8 @@ fun QrCode(text: String, modifier: Modifier = Modifier) {
 
 /** The label that stays on everything that is only played. */
 @Composable
-fun DemoTag(modifier: Modifier = Modifier, text: String = stringResource(R.string.demo_tag)) {
-    if (LocalDemo.current.enabled) Pill(text, Balloon.colors.gold, modifier)
+fun DemoTag(modifier: Modifier = Modifier, text: String = stringResource(R.string.demo_tag), color: Color = Balloon.colors.gold) {
+    if (LocalDemo.current.enabled) Pill(text, color, modifier)
 }
 
 @Composable

@@ -3,6 +3,7 @@ package com.balloonvpn.feature.profile
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -59,6 +60,7 @@ import com.balloonvpn.core.designsystem.component.Page
 import com.balloonvpn.core.designsystem.component.Panel
 import com.balloonvpn.core.designsystem.component.Pill
 import com.balloonvpn.core.designsystem.component.ToastKind
+import com.balloonvpn.core.designsystem.component.narrow
 import com.balloonvpn.core.designsystem.component.sky
 import com.balloonvpn.core.designsystem.component.tap
 import com.balloonvpn.core.designsystem.icon.BalloonIcons
@@ -140,10 +142,10 @@ fun ProfileScreen(bottom: PaddingValues, model: ProfileViewModel = hiltViewModel
             Panel(Modifier.fillMaxWidth(), padding = PaddingValues(18.dp), spacing = 14.dp) {
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
                     val look = stringResource(R.string.edit_look)
-                    BuddyAvatar(76.dp, Modifier.semantics { contentDescription = look }.tap { nav.go(Route.Wardrobe) }, LocalBuddyStyle.current, animate = true)
+                    BuddyAvatar(if (narrow) 60.dp else 76.dp, Modifier.semantics { contentDescription = look }.tap { nav.go(Route.Wardrobe) }, LocalBuddyStyle.current, animate = true)
                     Column(Modifier.weight(1f)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(p?.fullName?.ifEmpty { null } ?: p?.phone ?: stringResource(R.string.me_guest), Modifier.weight(1f, fill = false), style = Balloon.type.subtitle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                            Text(p?.fullName?.ifEmpty { null } ?: p?.phone ?: stringResource(R.string.me_guest), style = Balloon.type.subtitle, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             if (p?.vip == true) Pill(stringResource(Ui.string.tier_vip), c.gold, icon = BalloonIcons.StarFilled)
                         }
                         if (p != null) {

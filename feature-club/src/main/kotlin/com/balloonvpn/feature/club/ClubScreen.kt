@@ -75,6 +75,7 @@ import com.balloonvpn.core.designsystem.component.SheetFor
 import com.balloonvpn.core.designsystem.component.SkeletonList
 import com.balloonvpn.core.designsystem.component.StatePanel
 import com.balloonvpn.core.designsystem.component.ToastKind
+import com.balloonvpn.core.designsystem.component.narrow
 import com.balloonvpn.core.designsystem.component.sky
 import com.balloonvpn.core.designsystem.component.tap
 import com.balloonvpn.core.designsystem.icon.BalloonIcons
@@ -232,9 +233,10 @@ private fun Hero(club: Club, rain: Int, onLevels: () -> Unit) {
                     RollingText(f.n(club.coins), Balloon.type.display, color = Color.White)
                 }
             }
-            Box(Modifier.size(150.dp, 128.dp)) {
-                Buddy(if (happy) BuddyMood.CHEERING else BuddyMood.WAITING, Modifier.align(Alignment.CenterStart).size(128.dp), LocalBuddyStyle.current)
-                Chest(happy, Modifier.align(Alignment.BottomEnd).size(62.dp))
+            val small = narrow
+            Box(Modifier.size(if (small) 122.dp else 150.dp, if (small) 104.dp else 128.dp)) {
+                Buddy(if (happy) BuddyMood.CHEERING else BuddyMood.WAITING, Modifier.align(Alignment.CenterStart).size(if (small) 104.dp else 128.dp), LocalBuddyStyle.current)
+                Chest(happy, Modifier.align(Alignment.BottomEnd).size(if (small) 50.dp else 62.dp))
             }
         }
         Row(Modifier.tap(label = stringResource(R.string.club_levels), shrink = .985f, onClick = onLevels), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -346,7 +348,8 @@ private fun MissionAction.open(nav: Navigator) = when (this) {
 private fun RewardPicture(reward: Reward, size: Dp) {
     val item = reward.itemId
     when (reward.kind) {
-        RewardKind.OUTFIT, RewardKind.SEASONAL -> Buddy(BuddyMood.WAITING, Modifier.size(size), if (item != null) BuddyStyle(outfit = item) else BuddyStyle(), animate = false)
+        RewardKind.OUTFIT -> Buddy(BuddyMood.WAITING, Modifier.size(size), BuddyStyle(outfit = item ?: "classic"), animate = false)
+        RewardKind.SEASONAL -> Buddy(BuddyMood.WAITING, Modifier.size(size), BuddyStyle(occasion = item), animate = false)
         RewardKind.DISCOUNT, RewardKind.WALLET -> Picture(Art.drawable.prop_bank_card, Modifier.size(size))
         RewardKind.DAYS -> Picture(Art.drawable.prop_clock, Modifier.size(size))
         RewardKind.TRAFFIC -> Picture(Art.drawable.prop_balloon, Modifier.size(size))

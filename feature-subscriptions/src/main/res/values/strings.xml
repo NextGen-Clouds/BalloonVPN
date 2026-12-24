@@ -9,8 +9,8 @@
     <string name="subs_refresh">تازه‌سازی</string>
     <string name="subs_refreshed">اطلاعات سرویس‌ها به‌روز شد</string>
     <string name="subs_stale">این اطلاعات ذخیره‌شده‌ست و ممکنه قدیمی باشه</string>
-    <string name="sub_use">استفاده از این سرویس</string>
-    <string name="sub_using">سرویس فعالت همینه</string>
+    <string name="sub_use">فعال کردن</string>
+    <string name="sub_using">همین فعاله</string>
     <string name="sub_activated">از این به بعد با %s وصل میشی</string>
     <string name="sub_rename">تغییر نام</string>
     <string name="sub_rename_text">یه اسم بذار که زود بشناسیش</string>
