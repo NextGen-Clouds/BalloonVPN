@@ -47,7 +47,7 @@ class DemoClub(private val store: DemoStore) : ClubRepository {
                 week = rules.daily.mapIndexed { i, coins -> DailyReward(i + 1, coins, claimed = i < done, today = i == if (claimedToday) done - 1 else done) },
                 missions = s.missions,
                 rewards = rules.rewards.map { r -> r.copy(stock = r.stock?.minus(s.soldRewards[r.id] ?: 0)) },
-                history = s.coinHistory, levelCoins = rules.levelCoins,
+                history = s.coinHistory, levelCoins = rules.levelCoins, levelFloors = rules.levels,
             ),
         )
     }.stateIn(store.scope, SharingStarted.Eagerly, Load.Loading)

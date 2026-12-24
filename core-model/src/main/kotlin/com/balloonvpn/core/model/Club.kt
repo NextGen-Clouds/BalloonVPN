@@ -55,6 +55,8 @@ data class Club(
     val rewards: List<Reward>,
     val history: List<CoinEntry>,
     val levelCoins: Map<Level, Int>,
+    /** The points each level starts at. */
+    val levelFloors: Map<Level, Int>,
 ) {
     val canClaimToday: Boolean get() = week.any { it.today && !it.claimed }
 }

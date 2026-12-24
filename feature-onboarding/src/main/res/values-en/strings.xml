@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slogan">Freedom Feels Lighter</string>
+    <string name="intro_skip">Skip</string>
+    <string name="intro_next">Continue</string>
+    <string name="intro_go">Let\'s go</string>
+    <string name="intro_page">Page %1$s of %2$s</string>
+    <string name="intro_1_title">The world is closer than ever</string>
+    <string name="intro_1_text">Reach the open internet with one tap</string>
+    <string name="intro_2_title">Always the best route</string>
+    <string name="intro_2_text">Balloon finds the best server for you</string>
+    <string name="intro_3_title">One step ahead with every connection</string>
+    <string name="intro_3_text">Collect coins and earn rewards</string>
+</resources>

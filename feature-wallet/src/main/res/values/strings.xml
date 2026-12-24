@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_title">کیف پول بالون</string>
+    <string name="wallet_balance">موجودی</string>
+    <string name="wallet_top_up">افزایش اعتبار</string>
+    <string name="wallet_gift">کد هدیه</string>
+    <string name="wallet_history">تراکنش‌ها</string>
+    <string name="wallet_empty">هنوز تراکنشی نداری</string>
+    <string name="wallet_empty_text">با افزایش اعتبار یا یه کد هدیه شروع کن</string>
+    <string name="wallet_sign_in">کیف پول برای حساب‌های واردشده‌ست</string>
+    <string name="wallet_sign_in_text">وارد حسابت شو تا موجودی و تراکنش‌هات رو ببینی.</string>
+    <string name="wallet_sign_in_go">ورود به حساب</string>
+    <string name="wallet_use">برای خرید، تمدید و حجم اضافه می‌تونی از این موجودی استفاده کنی.</string>
+    <string name="topup_title">چقدر اضافه کنیم؟</string>
+    <string name="topup_other">مبلغ دیگه (تومان)</string>
+    <string name="topup_limits">از %1$s تا %2$s</string>
+    <string name="topup_continue">ادامه</string>
+    <string name="gift_title">کد هدیه داری؟</string>
+    <string name="gift_label">کد هدیه</string>
+    <string name="gift_apply">ثبت کد</string>
+    <string name="gift_done">%s به کیف پولت اضافه شد</string>
+    <string name="gift_demo">برای امتحان: HEDIYE</string>
+    <string name="tx_deposit">افزایش اعتبار</string>
+    <string name="tx_purchase">خرید</string>
+    <string name="tx_renewal">تمدید</string>
+    <string name="tx_refund">بازپرداخت</string>
+    <string name="tx_reward">پاداش</string>
+    <string name="tx_gift">هدیه</string>
+    <string name="tx_adjustment">اصلاح</string>
+    <string name="tx_type">نوع</string>
+    <string name="tx_amount">مبلغ</string>
+    <string name="tx_after">موجودی بعد از تراکنش</string>
+    <string name="tx_date">زمان</string>
+    <string name="tx_id">شناسه تراکنش</string>
+    <string name="tx_order">سفارش مرتبط</string>
+    <string name="tx_order_open">مشاهده سفارش</string>
+    <string name="filter_in">دریافت</string>
+    <string name="filter_out">پرداخت</string>
+</resources>

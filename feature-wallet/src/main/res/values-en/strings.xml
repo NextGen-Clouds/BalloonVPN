@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_title">Balloon Wallet</string>
+    <string name="wallet_balance">Balance</string>
+    <string name="wallet_top_up">Add credit</string>
+    <string name="wallet_gift">Gift code</string>
+    <string name="wallet_history">Transactions</string>
+    <string name="wallet_empty">No transactions yet</string>
+    <string name="wallet_empty_text">Start by adding credit or a gift code</string>
+    <string name="wallet_sign_in">The wallet needs an account</string>
+    <string name="wallet_sign_in_text">Sign in to see your balance and transactions.</string>
+    <string name="wallet_sign_in_go">Sign in</string>
+    <string name="wallet_use">Use your balance for plans, renewals and extra traffic.</string>
+    <string name="topup_title">How much would you like to add?</string>
+    <string name="topup_other">Another amount (Toman)</string>
+    <string name="topup_limits">From %1$s to %2$s</string>
+    <string name="topup_continue">Continue</string>
+    <string name="gift_title">Do you have a gift code?</string>
+    <string name="gift_label">Gift code</string>
+    <string name="gift_apply">Redeem</string>
+    <string name="gift_done">%s was added to your wallet</string>
+    <string name="gift_demo">To try it: HEDIYE</string>
+    <string name="tx_deposit">Top-up</string>
+    <string name="tx_purchase">Purchase</string>
+    <string name="tx_renewal">Renewal</string>
+    <string name="tx_refund">Refund</string>
+    <string name="tx_reward">Reward</string>
+    <string name="tx_gift">Gift</string>
+    <string name="tx_adjustment">Adjustment</string>
+    <string name="tx_type">Type</string>
+    <string name="tx_amount">Amount</string>
+    <string name="tx_after">Balance afterwards</string>
+    <string name="tx_date">Date</string>
+    <string name="tx_id">Transaction ID</string>
+    <string name="tx_order">Related order</string>
+    <string name="tx_order_open">See the order</string>
+    <string name="filter_in">Received</string>
+    <string name="filter_out">Paid</string>
+</resources>

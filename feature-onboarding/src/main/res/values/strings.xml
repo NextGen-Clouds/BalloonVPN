@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slogan">Freedom Feels Lighter</string>
+    <string name="intro_skip">رد کردن</string>
+    <string name="intro_next">ادامه</string>
+    <string name="intro_go">بزن بریم</string>
+    <string name="intro_page">صفحه‌ی %1$s از %2$s</string>
+    <string name="intro_1_title">دنیا نزدیک‌تر از همیشه‌ست</string>
+    <string name="intro_1_text">با یک لمس به اینترنت آزاد متصل شو</string>
+    <string name="intro_2_title">همیشه بهترین مسیر</string>
+    <string name="intro_2_text">بالون به صورت هوشمند بهترین سرور رو برات پیدا می‌کنه</string>
+    <string name="intro_3_title">با هر اتصال یه قدم جلوتر</string>
+    <string name="intro_3_text">امتیاز جمع کن و جایزه بگیر</string>
+</resources>

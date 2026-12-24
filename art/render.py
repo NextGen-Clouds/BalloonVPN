@@ -1,7 +1,7 @@
 """Renders the layers of Balloon Buddy and the props to PNG.
 
     python art/render.py OUT_DIR JOB [JOB ...]
-JOB is "outfit:<name>", "base:<name>", "acc:<name>", "shared", "props:<n>/<count>" or "prop:<name>".
+JOB is "outfit:<name>", "base:<name>", "arms:<name>", "acc:<name>", "shared", "props:<n>/<count>" or "prop:<name>".
 """
 import os
 import sys
@@ -41,14 +41,14 @@ def outfit(name, out):
     torso, collar = b.body(name)
     arms = {s: b.arm(name, s) for s in (-1, 1)}
     hands = {s: b.arm(name, s, spread=True) for s in (-1, 1)}
-    every = [*torso, *collar, *head]
     # the arms move, so they may not leave a shadow behind on the body
     show([*torso, *collar], casters=head)
     save(f"{out}/base_{name}.png")
     show(collar, holdout=head)
     save(f"{out}/collar_{name}.png")
     for s, side in ((-1, "l"), (1, "r")):
-        show(arms[s], casters=every)
+        # lit on its own: inside the body's shadow the sleeve would turn black
+        show(arms[s])
         save(f"{out}/arm_{side}_{name}.png")
         show(hands[s])
         save(f"{out}/open_{side}_{name}.png")
@@ -67,6 +67,14 @@ def base(name, out):
     torso, collar = b.body(name)
     show([*torso, *collar], casters=head)
     save(f"{out}/base_{name}.png")
+
+
+def arms_only(name, out):
+    b.reset(SAMPLES, SIZE, THREADS)
+    for s, side in ((-1, "l"), (1, "r")):
+        layer = b.arm(name, s)
+        show(layer)
+        save(f"{out}/arm_{side}_{name}.png")
 
 
 def shared(out, names=None):
@@ -108,6 +116,8 @@ if __name__ == "__main__":
             outfit(arg, out)
         elif kind == "base":
             base(arg, out)
+        elif kind == "arms":
+            arms_only(arg, out)
         elif kind == "acc":
             shared(out, [arg])
         elif kind == "shared":
