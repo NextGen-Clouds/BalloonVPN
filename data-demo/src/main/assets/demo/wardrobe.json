@@ -1,0 +1,240 @@
+[
+ {
+  "id": "classic",
+  "slot": "OUTFIT",
+  "name": {
+   "fa": "هودی مشکی کلاسیک",
+   "en": "Classic black hoodie"
+  },
+  "rarity": "COMMON",
+  "access": "OWNED",
+  "price": 0
+ },
+ {
+  "id": "white",
+  "slot": "OUTFIT",
+  "name": {
+   "fa": "هودی سفید",
+   "en": "White hoodie"
+  },
+  "rarity": "COMMON",
+  "access": "FOR_SALE",
+  "price": 120
+ },
+ {
+  "id": "blue",
+  "slot": "OUTFIT",
+  "name": {
+   "fa": "هودی آبی الکتریکی",
+   "en": "Electric blue hoodie"
+  },
+  "rarity": "COMMON",
+  "access": "OWNED",
+  "price": 150
+ },
+ {
+  "id": "space",
+  "slot": "OUTFIT",
+  "name": {
+   "fa": "فضانوردی",
+   "en": "Astronaut"
+  },
+  "rarity": "EPIC",
+  "access": "FOR_SALE",
+  "price": 400
+ },
+ {
+  "id": "pilot",
+  "slot": "OUTFIT",
+  "name": {
+   "fa": "خلبانی",
+   "en": "Pilot"
+  },
+  "rarity": "RARE",
+  "access": "MISSION",
+  "condition": {
+   "fa": "به سطح خلبان برس",
+   "en": "Reach the Pilot level"
+  }
+ },
+ {
+  "id": "ninja",
+  "slot": "OUTFIT",
+  "name": {
+   "fa": "نینجا",
+   "en": "Ninja"
+  },
+  "rarity": "RARE",
+  "access": "FOR_SALE",
+  "price": 300
+ },
+ {
+  "id": "winter",
+  "slot": "OUTFIT",
+  "name": {
+   "fa": "زمستانی",
+   "en": "Winter"
+  },
+  "rarity": "RARE",
+  "access": "FOR_SALE",
+  "price": 260
+ },
+ {
+  "id": "vip",
+  "slot": "OUTFIT",
+  "name": {
+   "fa": "مخصوص VIP",
+   "en": "VIP only"
+  },
+  "rarity": "EPIC",
+  "access": "OWNED",
+  "condition": {
+   "fa": "با اشتراک VIP باز می‌شه",
+   "en": "Comes with a VIP subscription"
+  }
+ },
+ {
+  "id": "headphones",
+  "slot": "ACCESSORY",
+  "name": {
+   "fa": "هدفون",
+   "en": "Headphones"
+  },
+  "rarity": "COMMON",
+  "access": "OWNED",
+  "price": 90
+ },
+ {
+  "id": "sunglasses",
+  "slot": "ACCESSORY",
+  "name": {
+   "fa": "عینک آفتابی",
+   "en": "Sunglasses"
+  },
+  "rarity": "COMMON",
+  "access": "FOR_SALE",
+  "price": 80
+ },
+ {
+  "id": "cap",
+  "slot": "ACCESSORY",
+  "name": {
+   "fa": "کلاه",
+   "en": "Cap"
+  },
+  "rarity": "COMMON",
+  "access": "FOR_SALE",
+  "price": 70
+ },
+ {
+  "id": "crown",
+  "slot": "ACCESSORY",
+  "name": {
+   "fa": "تاج طلایی",
+   "en": "Golden crown"
+  },
+  "rarity": "EPIC",
+  "access": "FOR_SALE",
+  "price": 600
+ },
+ {
+  "id": "backpack",
+  "slot": "ACCESSORY",
+  "name": {
+   "fa": "کوله‌پشتی",
+   "en": "Backpack"
+  },
+  "rarity": "RARE",
+  "access": "FOR_SALE",
+  "price": 180
+ },
+ {
+  "id": "gaming",
+  "slot": "ACCESSORY",
+  "name": {
+   "fa": "عینک گیمینگ",
+   "en": "Gaming glasses"
+  },
+  "rarity": "RARE",
+  "access": "FOR_SALE",
+  "price": 220
+ },
+ {
+  "id": "yalda",
+  "slot": "OCCASION",
+  "name": {
+   "fa": "شب یلدا با کتاب حافظ",
+   "en": "Yalda night with Hafez"
+  },
+  "rarity": "SEASONAL",
+  "access": "FOR_SALE",
+  "price": 180
+ },
+ {
+  "id": "nowruz",
+  "slot": "OCCASION",
+  "name": {
+   "fa": "نوروز با هفت‌سین",
+   "en": "Nowruz with Haft-sin"
+  },
+  "rarity": "SEASONAL",
+  "access": "OUT_OF_SEASON",
+  "condition": {
+   "fa": "از ۲۰ اسفند تا ۱۳ فروردین",
+   "en": "From 11 March to 2 April"
+  }
+ },
+ {
+  "id": "santa",
+  "slot": "OCCASION",
+  "name": {
+   "fa": "کریسمس",
+   "en": "Christmas"
+  },
+  "rarity": "SEASONAL",
+  "access": "FOR_SALE",
+  "price": 120
+ },
+ {
+  "id": "blackfriday",
+  "slot": "OCCASION",
+  "name": {
+   "fa": "بلک فرایدی",
+   "en": "Black Friday"
+  },
+  "rarity": "SEASONAL",
+  "access": "OUT_OF_SEASON",
+  "condition": {
+   "fa": "هفته‌ی آخر نوامبر",
+   "en": "The last week of November"
+  }
+ },
+ {
+  "id": "balloonday",
+  "slot": "OCCASION",
+  "name": {
+   "fa": "تولد بالون",
+   "en": "Balloon's birthday"
+  },
+  "rarity": "SEASONAL",
+  "access": "MISSION",
+  "condition": {
+   "fa": "روز تولد بالون وارد شو",
+   "en": "Open the app on Balloon's birthday"
+  }
+ },
+ {
+  "id": "birthday",
+  "slot": "OCCASION",
+  "name": {
+   "fa": "تولد تو",
+   "en": "Your birthday"
+  },
+  "rarity": "SEASONAL",
+  "access": "MISSION",
+  "condition": {
+   "fa": "روز تولدت هدیه می‌گیری",
+   "en": "A gift on your own birthday"
+  }
+ }
+]

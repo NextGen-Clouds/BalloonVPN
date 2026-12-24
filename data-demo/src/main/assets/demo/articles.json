@@ -1,0 +1,110 @@
+[
+ {
+  "id": "faq-old",
+  "group": "FAQ",
+  "title": {
+   "fa": "قبلاً از ربات خرید کردم. دوباره باید بخرم؟",
+   "en": "I bought from the bot before. Do I have to buy again?"
+  },
+  "body": {
+   "fa": "نه. از صفحه‌ی ورود «بازیابی سرویس‌های من» رو بزن و با همون تلگرام یا شماره وارد شو. سرویس‌هات همون‌جا هستن.",
+   "en": "No. Tap “Restore my services” on the sign-in page and use the same Telegram account or number. Your services will be there."
+  }
+ },
+ {
+  "id": "faq-slow",
+  "group": "FAQ",
+  "title": {
+   "fa": "چرا سرعت کم شده؟",
+   "en": "Why is it slower than usual?"
+  },
+  "body": {
+   "fa": "از صفحه‌ی سرورها «تست همه» رو بزن و سرور سبز رو انتخاب کن. اگر درست نشد، دکتر بالون رو اجرا کن تا علتش رو پیدا کنه.",
+   "en": "Tap “Test all” on the Servers page and pick one marked green. If that does not help, run Balloon Doctor to find the cause."
+  }
+ },
+ {
+  "id": "faq-devices",
+  "group": "FAQ",
+  "title": {
+   "fa": "چند تا گوشی می‌تونم وصل کنم؟",
+   "en": "How many phones can I connect?"
+  },
+  "body": {
+   "fa": "تعدادش روی کارت سرویس نوشته شده. از «مدیریت دستگاه‌ها» می‌تونی دستگاه قدیمی رو حذف کنی تا جا باز بشه.",
+   "en": "The number is on the card of your subscription. In “Devices” you can remove an old one to make room."
+  }
+ },
+ {
+  "id": "faq-end",
+  "group": "FAQ",
+  "title": {
+   "fa": "حجمم تموم بشه چی می‌شه؟",
+   "en": "What happens when my traffic runs out?"
+  },
+  "body": {
+   "fa": "اتصال قطع می‌شه ولی سرویست پاک نمی‌شه. حجم اضافه بخر یا تمدید کن تا از همون‌جا ادامه بدی.",
+   "en": "The connection stops, but your subscription is not deleted. Buy extra traffic or renew to carry on."
+  }
+ },
+ {
+  "id": "faq-bank",
+  "group": "FAQ",
+  "title": {
+   "fa": "پول کم شد ولی سرویس نیومد",
+   "en": "I was charged but got no service"
+  },
+  "body": {
+   "fa": "از «خریدها» همون سفارش رو باز کن و «بررسی دوباره» رو بزن. اگر پرداخت ناموفق بوده باشه، بانک مبلغ رو برمی‌گردونه.",
+   "en": "Open the order in “Purchases” and tap “Check again”. If the payment did not go through, the bank returns the money."
+  }
+ },
+ {
+  "id": "how-connect",
+  "group": "GUIDE",
+  "title": {
+   "fa": "اولین اتصال",
+   "en": "Your first connection"
+  },
+  "body": {
+   "fa": "روی بالون صفحه‌ی خانه بزن. بار اول اندروید می‌پرسه که اجازه‌ی ساخت VPN بدی یا نه. تأیید کن و صبر کن بالون بلند بشه.",
+   "en": "Tap the balloon on the home page. The first time, Android asks whether the app may create a VPN. Accept, and wait for the balloon to rise."
+  }
+ },
+ {
+  "id": "how-buy",
+  "group": "GUIDE",
+  "title": {
+   "fa": "خرید و تمدید",
+   "en": "Buying and renewing"
+  },
+  "body": {
+   "fa": "از فروشگاه مدت و حجم رو انتخاب کن. برای تمدید، از کارت سرویس «تمدید سرویس» رو بزن تا روی همون سرویس اضافه بشه.",
+   "en": "Choose a length and an amount in the Store. To renew, tap “Renew” on the card, and it is added to the same subscription."
+  }
+ },
+ {
+  "id": "how-devices",
+  "group": "GUIDE",
+  "title": {
+   "fa": "مدیریت دستگاه‌ها",
+   "en": "Managing devices"
+  },
+  "body": {
+   "fa": "هر سرویس فهرست دستگاه خودش رو داره. اسم بذار که قاطی نشن و هرکدوم رو که نمی‌شناسی حذف کن.",
+   "en": "Each subscription has its own list. Name your devices so you can tell them apart, and remove any you do not know."
+  }
+ },
+ {
+  "id": "how-split",
+  "group": "GUIDE",
+  "title": {
+   "fa": "فقط بعضی برنامه‌ها از VPN رد بشن",
+   "en": "Use the VPN for some apps only"
+  },
+  "body": {
+   "fa": "توی تنظیمات «تقسیم ترافیک» رو باز کن. مثلاً می‌تونی همراه‌بانک رو بیرون از VPN نگه داری.",
+   "en": "Open “Split tunneling” in Settings. For example, you can keep your bank's app outside the VPN."
+  }
+ }
+]

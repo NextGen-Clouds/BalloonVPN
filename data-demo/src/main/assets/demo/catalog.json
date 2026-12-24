@@ -1,0 +1,610 @@
+{
+ "plans": [
+  {
+   "id": "vip-1m-10",
+   "tier": "VIP",
+   "months": 1,
+   "traffic": 10737418240,
+   "price": 100000,
+   "devices": 1,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL",
+    "FR",
+    "RU",
+    "US"
+   ],
+   "features": [
+    {
+     "fa": "همه‌ی کشورها",
+     "en": "Every country"
+    },
+    {
+     "fa": "سرعت بدون محدودیت",
+     "en": "No speed limit"
+    },
+    {
+     "fa": "مسیر مخصوص بازی",
+     "en": "Gaming routes"
+    },
+    {
+     "fa": "پشتیبانی در اولویت",
+     "en": "Priority support"
+    }
+   ],
+   "coins": 10
+  },
+  {
+   "id": "vip-1m-20",
+   "tier": "VIP",
+   "months": 1,
+   "traffic": 21474836480,
+   "price": 190000,
+   "devices": 2,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL",
+    "FR",
+    "RU",
+    "US"
+   ],
+   "features": [
+    {
+     "fa": "همه‌ی کشورها",
+     "en": "Every country"
+    },
+    {
+     "fa": "سرعت بدون محدودیت",
+     "en": "No speed limit"
+    },
+    {
+     "fa": "مسیر مخصوص بازی",
+     "en": "Gaming routes"
+    },
+    {
+     "fa": "پشتیبانی در اولویت",
+     "en": "Priority support"
+    }
+   ],
+   "coins": 19
+  },
+  {
+   "id": "vip-1m-30",
+   "tier": "VIP",
+   "months": 1,
+   "traffic": 32212254720,
+   "price": 280000,
+   "devices": 2,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL",
+    "FR",
+    "RU",
+    "US"
+   ],
+   "features": [
+    {
+     "fa": "همه‌ی کشورها",
+     "en": "Every country"
+    },
+    {
+     "fa": "سرعت بدون محدودیت",
+     "en": "No speed limit"
+    },
+    {
+     "fa": "مسیر مخصوص بازی",
+     "en": "Gaming routes"
+    },
+    {
+     "fa": "پشتیبانی در اولویت",
+     "en": "Priority support"
+    }
+   ],
+   "coins": 28,
+   "badge": "BEST_VALUE"
+  },
+  {
+   "id": "vip-1m-50",
+   "tier": "VIP",
+   "months": 1,
+   "traffic": 53687091200,
+   "price": 475000,
+   "devices": 3,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL",
+    "FR",
+    "RU",
+    "US"
+   ],
+   "features": [
+    {
+     "fa": "همه‌ی کشورها",
+     "en": "Every country"
+    },
+    {
+     "fa": "سرعت بدون محدودیت",
+     "en": "No speed limit"
+    },
+    {
+     "fa": "مسیر مخصوص بازی",
+     "en": "Gaming routes"
+    },
+    {
+     "fa": "پشتیبانی در اولویت",
+     "en": "Priority support"
+    }
+   ],
+   "coins": 47,
+   "badge": "BALLOON_PICK"
+  },
+  {
+   "id": "vip-1m-70",
+   "tier": "VIP",
+   "months": 1,
+   "traffic": 75161927680,
+   "price": 670000,
+   "devices": 3,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL",
+    "FR",
+    "RU",
+    "US"
+   ],
+   "features": [
+    {
+     "fa": "همه‌ی کشورها",
+     "en": "Every country"
+    },
+    {
+     "fa": "سرعت بدون محدودیت",
+     "en": "No speed limit"
+    },
+    {
+     "fa": "مسیر مخصوص بازی",
+     "en": "Gaming routes"
+    },
+    {
+     "fa": "پشتیبانی در اولویت",
+     "en": "Priority support"
+    }
+   ],
+   "coins": 67
+  },
+  {
+   "id": "vip-1m-100",
+   "tier": "VIP",
+   "months": 1,
+   "traffic": 107374182400,
+   "price": 970000,
+   "devices": 5,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL",
+    "FR",
+    "RU",
+    "US"
+   ],
+   "features": [
+    {
+     "fa": "همه‌ی کشورها",
+     "en": "Every country"
+    },
+    {
+     "fa": "سرعت بدون محدودیت",
+     "en": "No speed limit"
+    },
+    {
+     "fa": "مسیر مخصوص بازی",
+     "en": "Gaming routes"
+    },
+    {
+     "fa": "پشتیبانی در اولویت",
+     "en": "Priority support"
+    }
+   ],
+   "coins": 97
+  },
+  {
+   "id": "vip-3m-50",
+   "tier": "VIP",
+   "months": 3,
+   "traffic": 53687091200,
+   "price": 660000,
+   "devices": 3,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL",
+    "FR",
+    "RU",
+    "US"
+   ],
+   "features": [
+    {
+     "fa": "همه‌ی کشورها",
+     "en": "Every country"
+    },
+    {
+     "fa": "سرعت بدون محدودیت",
+     "en": "No speed limit"
+    },
+    {
+     "fa": "مسیر مخصوص بازی",
+     "en": "Gaming routes"
+    },
+    {
+     "fa": "پشتیبانی در اولویت",
+     "en": "Priority support"
+    }
+   ],
+   "coins": 66
+  },
+  {
+   "id": "vip-3m-70",
+   "tier": "VIP",
+   "months": 3,
+   "traffic": 75161927680,
+   "price": 900000,
+   "devices": 3,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL",
+    "FR",
+    "RU",
+    "US"
+   ],
+   "features": [
+    {
+     "fa": "همه‌ی کشورها",
+     "en": "Every country"
+    },
+    {
+     "fa": "سرعت بدون محدودیت",
+     "en": "No speed limit"
+    },
+    {
+     "fa": "مسیر مخصوص بازی",
+     "en": "Gaming routes"
+    },
+    {
+     "fa": "پشتیبانی در اولویت",
+     "en": "Priority support"
+    }
+   ],
+   "coins": 90,
+   "badge": "POPULAR"
+  },
+  {
+   "id": "vip-3m-100",
+   "tier": "VIP",
+   "months": 3,
+   "traffic": 107374182400,
+   "price": 1100000,
+   "devices": 5,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL",
+    "FR",
+    "RU",
+    "US"
+   ],
+   "features": [
+    {
+     "fa": "همه‌ی کشورها",
+     "en": "Every country"
+    },
+    {
+     "fa": "سرعت بدون محدودیت",
+     "en": "No speed limit"
+    },
+    {
+     "fa": "مسیر مخصوص بازی",
+     "en": "Gaming routes"
+    },
+    {
+     "fa": "پشتیبانی در اولویت",
+     "en": "Priority support"
+    }
+   ],
+   "coins": 110,
+   "originalPrice": 1310000,
+   "badge": "SPECIAL_OFFER"
+  },
+  {
+   "id": "vip-6m-150",
+   "tier": "VIP",
+   "months": 6,
+   "traffic": 161061273600,
+   "price": 1720000,
+   "devices": 5,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL",
+    "FR",
+    "RU",
+    "US"
+   ],
+   "features": [
+    {
+     "fa": "همه‌ی کشورها",
+     "en": "Every country"
+    },
+    {
+     "fa": "سرعت بدون محدودیت",
+     "en": "No speed limit"
+    },
+    {
+     "fa": "مسیر مخصوص بازی",
+     "en": "Gaming routes"
+    },
+    {
+     "fa": "پشتیبانی در اولویت",
+     "en": "Priority support"
+    }
+   ],
+   "coins": 172,
+   "badge": "BALLOON_PICK"
+  },
+  {
+   "id": "vip-6m-300",
+   "tier": "VIP",
+   "months": 6,
+   "traffic": 322122547200,
+   "price": 3150000,
+   "devices": 8,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL",
+    "FR",
+    "RU",
+    "US"
+   ],
+   "features": [
+    {
+     "fa": "همه‌ی کشورها",
+     "en": "Every country"
+    },
+    {
+     "fa": "سرعت بدون محدودیت",
+     "en": "No speed limit"
+    },
+    {
+     "fa": "مسیر مخصوص بازی",
+     "en": "Gaming routes"
+    },
+    {
+     "fa": "پشتیبانی در اولویت",
+     "en": "Priority support"
+    }
+   ],
+   "coins": 315,
+   "badge": "BEST_VALUE"
+  },
+  {
+   "id": "economic-1m-10",
+   "tier": "ECONOMIC",
+   "months": 1,
+   "traffic": 10737418240,
+   "price": 70000,
+   "devices": 1,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL"
+   ],
+   "features": [
+    {
+     "fa": "سرورهای اقتصادی",
+     "en": "Economic servers"
+    },
+    {
+     "fa": "مناسب استریم",
+     "en": "Good for streaming"
+    }
+   ],
+   "coins": 7
+  },
+  {
+   "id": "economic-1m-30",
+   "tier": "ECONOMIC",
+   "months": 1,
+   "traffic": 32212254720,
+   "price": 195000,
+   "devices": 1,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL"
+   ],
+   "features": [
+    {
+     "fa": "سرورهای اقتصادی",
+     "en": "Economic servers"
+    },
+    {
+     "fa": "مناسب استریم",
+     "en": "Good for streaming"
+    }
+   ],
+   "coins": 19,
+   "badge": "POPULAR"
+  },
+  {
+   "id": "economic-1m-60",
+   "tier": "ECONOMIC",
+   "months": 1,
+   "traffic": 64424509440,
+   "price": 370000,
+   "devices": 1,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL"
+   ],
+   "features": [
+    {
+     "fa": "سرورهای اقتصادی",
+     "en": "Economic servers"
+    },
+    {
+     "fa": "مناسب استریم",
+     "en": "Good for streaming"
+    }
+   ],
+   "coins": 37,
+   "badge": "BEST_VALUE"
+  },
+  {
+   "id": "economic-3m-60",
+   "tier": "ECONOMIC",
+   "months": 3,
+   "traffic": 64424509440,
+   "price": 430000,
+   "devices": 2,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL"
+   ],
+   "features": [
+    {
+     "fa": "سرورهای اقتصادی",
+     "en": "Economic servers"
+    },
+    {
+     "fa": "مناسب استریم",
+     "en": "Good for streaming"
+    }
+   ],
+   "coins": 43
+  },
+  {
+   "id": "economic-3m-120",
+   "tier": "ECONOMIC",
+   "months": 3,
+   "traffic": 128849018880,
+   "price": 790000,
+   "devices": 2,
+   "countries": [
+    "DE",
+    "TR",
+    "FI",
+    "NL"
+   ],
+   "features": [
+    {
+     "fa": "سرورهای اقتصادی",
+     "en": "Economic servers"
+    },
+    {
+     "fa": "مناسب استریم",
+     "en": "Good for streaming"
+    }
+   ],
+   "coins": 79,
+   "badge": "BEST_VALUE"
+  },
+  {
+   "id": "dedicated-1m-500",
+   "tier": "DEDICATED",
+   "months": 1,
+   "traffic": 536870912000,
+   "price": 2900000,
+   "devices": 10,
+   "countries": [
+    "DE",
+    "FI"
+   ],
+   "features": [
+    {
+     "fa": "سرور فقط برای خودت",
+     "en": "A server of your own"
+    },
+    {
+     "fa": "سرعت بدون محدودیت",
+     "en": "No speed limit"
+    },
+    {
+     "fa": "تنظیمات دلخواه سرور",
+     "en": "Your own server settings"
+    },
+    {
+     "fa": "پشتیبانی در اولویت",
+     "en": "Priority support"
+    }
+   ],
+   "coins": 290,
+   "badge": "BALLOON_PICK"
+  },
+  {
+   "id": "dedicated-1m-1000",
+   "tier": "DEDICATED",
+   "months": 1,
+   "traffic": 1073741824000,
+   "price": 4900000,
+   "devices": 10,
+   "countries": [
+    "DE",
+    "FI"
+   ],
+   "features": [
+    {
+     "fa": "سرور فقط برای خودت",
+     "en": "A server of your own"
+    },
+    {
+     "fa": "سرعت بدون محدودیت",
+     "en": "No speed limit"
+    },
+    {
+     "fa": "تنظیمات دلخواه سرور",
+     "en": "Your own server settings"
+    },
+    {
+     "fa": "پشتیبانی در اولویت",
+     "en": "Priority support"
+    }
+   ],
+   "coins": 490,
+   "badge": "BEST_VALUE"
+  }
+ ],
+ "extraTrafficPerGb": 9500,
+ "coinValue": 100,
+ "maxCoinShare": 0.2,
+ "coupons": {
+  "BALLOON20": 20,
+  "YALDA": 15
+ },
+ "giftCodes": {
+  "HEDIYE": 50000,
+  "BALLOON": 100000
+ }
+}

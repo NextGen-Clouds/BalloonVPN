@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">بازگشت</string>
+    <string name="close">بستن</string>
+    <string name="cancel">انصراف</string>
+    <string name="retry">تلاش مجدد</string>
+    <string name="save">ذخیره</string>
+    <string name="done">تمام</string>
+    <string name="next">ادامه</string>
+    <string name="copy">کپی</string>
+    <string name="copied">کپی شد</string>
+    <string name="share">اشتراک‌گذاری</string>
+    <string name="search">جست‌وجو</string>
+    <string name="clear">پاک کردن</string>
+    <string name="all">همه</string>
+    <string name="yes">بله</string>
+    <string name="unknown_value">—</string>
+    <string name="demo_tag">نسخه‌ی نمایشی</string>
+    <string name="demo_simulated">شبیه‌سازی‌شده</string>
+    <string name="demo_line">این یک نسخه‌ی نمایشی است. اتصال، پرداخت و ورود واقعی نیستند.</string>
+    <string name="unit_gb">گیگابایت</string>
+    <string name="unit_mb">مگابایت</string>
+    <string name="unit_gb_short">گیگ</string>
+    <string name="unit_toman">تومان</string>
+    <string name="price">%s تومان</string>
+    <string name="gb">%s گیگابایت</string>
+    <string name="mb">%s مگابایت</string>
+    <string name="ms">%s ms</string>
+    <string name="free">رایگان</string>
+    <plurals name="days"><item quantity="one">%s روز</item><item quantity="other">%s روز</item></plurals>
+    <plurals name="days_left"><item quantity="one">%s روز باقی‌مانده</item><item quantity="other">%s روز باقی‌مانده</item></plurals>
+    <plurals name="months"><item quantity="one">%s ماهه</item><item quantity="other">%s ماهه</item></plurals>
+    <plurals name="devices"><item quantity="one">%s دستگاه</item><item quantity="other">%s دستگاه</item></plurals>
+    <plurals name="servers"><item quantity="one">%s سرور</item><item quantity="other">%s سرور</item></plurals>
+    <plurals name="coins"><item quantity="one">%s سکه</item><item quantity="other">%s سکه</item></plurals>
+    <plurals name="hours_minutes"><item quantity="one">%s ساعت</item><item quantity="other">%s ساعت</item></plurals>
+    <string name="now">همین الان</string>
+    <plurals name="minutes_ago"><item quantity="one">%s دقیقه پیش</item><item quantity="other">%s دقیقه پیش</item></plurals>
+    <plurals name="hours_ago"><item quantity="one">%s ساعت پیش</item><item quantity="other">%s ساعت پیش</item></plurals>
+    <string name="yesterday">دیروز</string>
+    <plurals name="days_ago"><item quantity="one">%s روز پیش</item><item quantity="other">%s روز پیش</item></plurals>
+    <string name="never_checked">هنوز بررسی نشده</string>
+    <string name="duration_hm">%1$s ساعت و %2$s دقیقه</string>
+    <string name="duration_m">%s دقیقه</string>
+    <string name="tier_vip">VIP</string>
+    <string name="tier_economic">اقتصادی</string>
+    <string name="tier_dedicated">اختصاصی</string>
+    <string name="sub_vip">اشتراک VIP</string>
+    <string name="sub_economic">اشتراک اقتصادی</string>
+    <string name="sub_dedicated">اشتراک اختصاصی</string>
+    <string name="state_active">فعال</string>
+    <string name="state_expired">منقضی</string>
+    <string name="state_limited">محدود</string>
+    <string name="state_disabled">غیرفعال</string>
+    <string name="state_pending">در انتظار فعال‌سازی</string>
+    <string name="state_empty">پایان حجم</string>
+    <string name="sub_left_of">%1$s باقی‌مانده از %2$s</string>
+    <string name="sub_renew">تمدید سرویس</string>
+    <string name="sub_active_badge">سرویس فعال</string>
+    <string name="quality_excellent">عالی</string>
+    <string name="quality_good">خوب</string>
+    <string name="quality_fair">متوسط</string>
+    <string name="quality_poor">ضعیف</string>
+    <string name="quality_unknown">نامشخص</string>
+    <string name="reach_online">در دسترس</string>
+    <string name="reach_maintenance">در حال تعمیر</string>
+    <string name="reach_offline">خارج از دسترس</string>
+    <string name="reach_unknown">بررسی‌نشده</string>
+    <string name="mode_smart">هوشمند</string>
+    <string name="mode_gaming">گیمینگ</string>
+    <string name="mode_streaming">استریم</string>
+    <string name="mode_download">دانلود</string>
+    <string name="mode_battery">کم‌مصرف</string>
+    <string name="mode_routing">مسیریابی هوشمند</string>
+    <string name="mode_manual">دستی</string>
+    <string name="fail_offline">به اینترنت دسترسی نداریم</string>
+    <string name="fail_timeout">پاسخی نیومد. یه بار دیگه امتحان کن</string>
+    <string name="fail_server">سرویس بالون الان جواب نمیده. کمی بعد دوباره امتحان کن</string>
+    <string name="fail_maintenance">داریم سرویس رو بهتر می‌کنیم. کمی بعد برگرد</string>
+    <string name="fail_phone">شماره موبایل رو کامل و درست وارد کن</string>
+    <string name="fail_email">این ایمیل درست به نظر نمی‌رسه</string>
+    <string name="fail_code">کد درست نیست. دوباره نگاه کن</string>
+    <string name="fail_link">این لینک اشتراک درست نیست</string>
+    <string name="fail_unknown_link">این لینک رو پیدا نکردیم</string>
+    <string name="fail_coupon">این کد معتبر نیست</string>
+    <string name="fail_used">این کد قبلاً استفاده شده</string>
+    <string name="fail_coins">سکه‌هات کافی نیست</string>
+    <string name="fail_balance">موجودی کیف پولت کافی نیست</string>
+    <string name="fail_stock">موجودی این جایزه تموم شده</string>
+    <string name="fail_claimed">این رو قبلاً گرفتی</string>
+    <string name="fail_sign_in">برای این کار اول وارد حسابت شو</string>
+    <string name="perm_title">درخواست اتصال</string>
+    <string name="perm_text">BalloonVPN می‌خواد یک اتصال VPN بسازه تا ترافیک اینترنتت از مسیر امن عبور کنه. وقتی VPN فعاله، نشان کلید بالای صفحه دیده میشه.</string>
+    <string name="perm_demo">این پنجره شبیه‌سازی پیام اندروید است. در این نسخه VPN واقعی ساخته نمی‌شود.</string>
+    <string name="perm_allow">اجازه می‌دهم</string>
+    <string name="perm_deny">نه، فعلاً</string>
+    <string name="method_gateway">درگاه آنلاین</string>
+    <string name="method_wallet">کیف پول</string>
+    <string name="method_card">کارت به کارت</string>
+    <string name="method_crypto">رمزارز</string>
+    <string name="pay_pending">در انتظار پرداخت</string>
+    <string name="pay_processing">در حال بررسی</string>
+    <string name="pay_successful">موفق</string>
+    <string name="pay_failed">ناموفق</string>
+    <string name="pay_cancelled">لغوشده</string>
+    <string name="pay_refunded">بازگشت‌داده‌شده</string>
+    <string name="qr_label">کد QR</string>
+    <string name="speed_down">دانلود</string>
+    <string name="speed_up">آپلود</string>
+    <string name="ping">پینگ</string>
+</resources>

@@ -1,0 +1,106 @@
+[
+ {
+  "kind": "DAILY",
+  "title": {
+   "fa": "یه هدیه برات داریم",
+   "en": "We have a gift for you"
+  },
+  "body": {
+   "fa": "جایزه ورود روزانه‌ات آماده دریافت هست",
+   "en": "Your daily reward is ready to collect"
+  },
+  "hoursAgo": 0.3,
+  "read": false
+ },
+ {
+  "kind": "CONNECTION",
+  "title": {
+   "fa": "دوباره وصل شدی",
+   "en": "You're connected again"
+  },
+  "body": {
+   "fa": "اتصالت به صورت خودکار برقرار شد",
+   "en": "Your connection came back on its own"
+  },
+  "hoursAgo": 3,
+  "read": false
+ },
+ {
+  "kind": "SUPPORT",
+  "title": {
+   "fa": "پاسخ پشتیبانی",
+   "en": "A reply from support"
+  },
+  "body": {
+   "fa": "به تیکت «سرعت شب‌ها» جواب دادیم",
+   "en": "We answered your ticket about evening speeds"
+  },
+  "hoursAgo": 9,
+  "read": false
+ },
+ {
+  "kind": "OFFER",
+  "title": {
+   "fa": "تخفیف سه‌ماهه",
+   "en": "Three-month offer"
+  },
+  "body": {
+   "fa": "پلن ۱۰۰ گیگ سه‌ماهه این هفته ۱۶٪ ارزون‌تره",
+   "en": "The 100 GB three-month plan is 16% off this week"
+  },
+  "hoursAgo": 26,
+  "read": true
+ },
+ {
+  "kind": "EXPIRY",
+  "title": {
+   "fa": "هنوز اینجایی؟",
+   "en": "Still with us?"
+  },
+  "body": {
+   "fa": "فقط ۲ روز تا پایان اعتبار سرویس «خانواده» باقی مونده",
+   "en": "Only 2 days left on your Family subscription"
+  },
+  "hoursAgo": 50,
+  "read": true
+ },
+ {
+  "kind": "TRAFFIC",
+  "title": {
+   "fa": "حجمت داره تموم میشه",
+   "en": "You're running low"
+  },
+  "body": {
+   "fa": "فقط ۲ گیگ از سرویس بالونت باقی مونده",
+   "en": "Only 2 GB left on your Balloon subscription"
+  },
+  "hoursAgo": 74,
+  "read": true
+ },
+ {
+  "kind": "PAYMENT",
+  "title": {
+   "fa": "تمدید انجام شد",
+   "en": "Renewal complete"
+  },
+  "body": {
+   "fa": "سرویس VIP تو برای ۳۰ روز تمدید شد",
+   "en": "Your VIP subscription was renewed for 30 days"
+  },
+  "hoursAgo": 170,
+  "read": true
+ },
+ {
+  "kind": "OUTAGE",
+  "title": {
+   "fa": "اختلال فرانسه برطرف شد",
+   "en": "France is back"
+  },
+  "body": {
+   "fa": "سرور France 01 دوباره در دسترسه",
+   "en": "France 01 can be reached again"
+  },
+  "hoursAgo": 220,
+  "read": true
+ }
+]

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="retry">Try again</string>
+    <string name="save">Save</string>
+    <string name="done">Done</string>
+    <string name="next">Continue</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="share">Share</string>
+    <string name="search">Search</string>
+    <string name="clear">Clear</string>
+    <string name="all">All</string>
+    <string name="yes">Yes</string>
+    <string name="unknown_value">—</string>
+    <string name="demo_tag">Demo</string>
+    <string name="demo_simulated">Simulated</string>
+    <string name="demo_line">This is a demo. The connection, payments and sign-in are not real.</string>
+    <string name="unit_gb">GB</string>
+    <string name="unit_mb">MB</string>
+    <string name="unit_gb_short">GB</string>
+    <string name="unit_toman">Toman</string>
+    <string name="price">%s Toman</string>
+    <string name="gb">%s GB</string>
+    <string name="mb">%s MB</string>
+    <string name="ms">%s ms</string>
+    <string name="free">Free</string>
+    <plurals name="days"><item quantity="one">%s day</item><item quantity="other">%s days</item></plurals>
+    <plurals name="days_left"><item quantity="one">%s day left</item><item quantity="other">%s days left</item></plurals>
+    <plurals name="months"><item quantity="one">%s month</item><item quantity="other">%s months</item></plurals>
+    <plurals name="devices"><item quantity="one">%s device</item><item quantity="other">%s devices</item></plurals>
+    <plurals name="servers"><item quantity="one">%s server</item><item quantity="other">%s servers</item></plurals>
+    <plurals name="coins"><item quantity="one">%s coin</item><item quantity="other">%s coins</item></plurals>
+    <plurals name="hours_minutes"><item quantity="one">%s hour</item><item quantity="other">%s hours</item></plurals>
+    <string name="now">Just now</string>
+    <plurals name="minutes_ago"><item quantity="one">%s minute ago</item><item quantity="other">%s minutes ago</item></plurals>
+    <plurals name="hours_ago"><item quantity="one">%s hour ago</item><item quantity="other">%s hours ago</item></plurals>
+    <string name="yesterday">Yesterday</string>
+    <plurals name="days_ago"><item quantity="one">%s day ago</item><item quantity="other">%s days ago</item></plurals>
+    <string name="never_checked">Not checked yet</string>
+    <string name="duration_hm">%1$s h %2$s min</string>
+    <string name="duration_m">%s min</string>
+    <string name="tier_vip">VIP</string>
+    <string name="tier_economic">Economy</string>
+    <string name="tier_dedicated">Dedicated</string>
+    <string name="sub_vip">VIP plan</string>
+    <string name="sub_economic">Economy plan</string>
+    <string name="sub_dedicated">Dedicated plan</string>
+    <string name="state_active">Active</string>
+    <string name="state_expired">Expired</string>
+    <string name="state_limited">Limited</string>
+    <string name="state_disabled">Disabled</string>
+    <string name="state_pending">Waiting for activation</string>
+    <string name="state_empty">Out of traffic</string>
+    <string name="sub_left_of">%1$s left of %2$s</string>
+    <string name="sub_renew">Renew</string>
+    <string name="sub_active_badge">In use</string>
+    <string name="quality_excellent">Excellent</string>
+    <string name="quality_good">Good</string>
+    <string name="quality_fair">Fair</string>
+    <string name="quality_poor">Poor</string>
+    <string name="quality_unknown">Unknown</string>
+    <string name="reach_online">Online</string>
+    <string name="reach_maintenance">Maintenance</string>
+    <string name="reach_offline">Offline</string>
+    <string name="reach_unknown">Not checked</string>
+    <string name="mode_smart">Smart</string>
+    <string name="mode_gaming">Gaming</string>
+    <string name="mode_streaming">Streaming</string>
+    <string name="mode_download">Download</string>
+    <string name="mode_battery">Battery Saver</string>
+    <string name="mode_routing">Smart Routing</string>
+    <string name="mode_manual">Manual</string>
+    <string name="fail_offline">We can\'t reach the internet</string>
+    <string name="fail_timeout">No answer yet. Try again</string>
+    <string name="fail_server">Balloon isn\'t answering right now. Try again shortly</string>
+    <string name="fail_maintenance">We\'re improving the service. Come back soon</string>
+    <string name="fail_phone">Enter a full, valid mobile number</string>
+    <string name="fail_email">This email doesn\'t look right</string>
+    <string name="fail_code">That code isn\'t right. Check it again</string>
+    <string name="fail_link">This isn\'t a valid subscription link</string>
+    <string name="fail_unknown_link">We couldn\'t find this link</string>
+    <string name="fail_coupon">This code isn\'t valid</string>
+    <string name="fail_used">This code has already been used</string>
+    <string name="fail_coins">You don\'t have enough coins</string>
+    <string name="fail_balance">Your wallet balance is too low</string>
+    <string name="fail_stock">This reward has run out</string>
+    <string name="fail_claimed">You already have this</string>
+    <string name="fail_sign_in">Sign in to your account first</string>
+    <string name="perm_title">Connection request</string>
+    <string name="perm_text">BalloonVPN wants to set up a VPN connection, so your traffic takes a protected route. A key icon appears at the top of the screen while it is on.</string>
+    <string name="perm_demo">This stands in for Android\'s own dialog. No real VPN is created in this version.</string>
+    <string name="perm_allow">Allow</string>
+    <string name="perm_deny">Not now</string>
+    <string name="method_gateway">Online payment</string>
+    <string name="method_wallet">Wallet</string>
+    <string name="method_card">Card transfer</string>
+    <string name="method_crypto">Crypto</string>
+    <string name="pay_pending">Awaiting payment</string>
+    <string name="pay_processing">Processing</string>
+    <string name="pay_successful">Successful</string>
+    <string name="pay_failed">Failed</string>
+    <string name="pay_cancelled">Cancelled</string>
+    <string name="pay_refunded">Refunded</string>
+    <string name="qr_label">QR code</string>
+    <string name="speed_down">Download</string>
+    <string name="speed_up">Upload</string>
+    <string name="ping">Ping</string>
+</resources>

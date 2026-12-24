@@ -1,0 +1,507 @@
+[
+ {
+  "id": "de-vip-01",
+  "name": "VIP 01",
+  "country": {
+   "code": "DE",
+   "name": {
+    "fa": "آلمان",
+    "en": "Germany"
+   },
+   "lat": 51.0,
+   "lon": 10.0
+  },
+  "city": {
+   "fa": "فرانکفورت",
+   "en": "Frankfurt"
+  },
+  "lat": 50.11,
+  "lon": 8.68,
+  "tier": "VIP",
+  "features": [
+   "GAMING",
+   "STREAMING"
+  ],
+  "recommended": true,
+  "reach": "ONLINE",
+  "loadPercent": 31,
+  "pingMs": 48,
+  "jitterMs": 4,
+  "lossPercent": 0.1,
+  "throughputMbps": 96,
+  "successRate": 0.98
+ },
+ {
+  "id": "de-01",
+  "name": "Germany 01",
+  "country": {
+   "code": "DE",
+   "name": {
+    "fa": "آلمان",
+    "en": "Germany"
+   },
+   "lat": 51.0,
+   "lon": 10.0
+  },
+  "city": {
+   "fa": "فرانکفورت",
+   "en": "Frankfurt"
+  },
+  "lat": 50.11,
+  "lon": 8.68,
+  "tier": "VIP",
+  "features": [
+   "STREAMING"
+  ],
+  "recommended": false,
+  "reach": "ONLINE",
+  "loadPercent": 44,
+  "pingMs": 56,
+  "jitterMs": 6,
+  "lossPercent": 0.3,
+  "throughputMbps": 82,
+  "successRate": 0.95
+ },
+ {
+  "id": "de-02",
+  "name": "Germany 02",
+  "country": {
+   "code": "DE",
+   "name": {
+    "fa": "آلمان",
+    "en": "Germany"
+   },
+   "lat": 51.0,
+   "lon": 10.0
+  },
+  "city": {
+   "fa": "فرانکفورت",
+   "en": "Frankfurt"
+  },
+  "lat": 50.11,
+  "lon": 8.68,
+  "tier": "ECONOMIC",
+  "features": [],
+  "recommended": false,
+  "reach": "ONLINE",
+  "loadPercent": 72,
+  "pingMs": 71,
+  "jitterMs": 11,
+  "lossPercent": 0.9,
+  "throughputMbps": 48,
+  "successRate": 0.9
+ },
+ {
+  "id": "de-03",
+  "name": "Germany 03",
+  "country": {
+   "code": "DE",
+   "name": {
+    "fa": "آلمان",
+    "en": "Germany"
+   },
+   "lat": 51.0,
+   "lon": 10.0
+  },
+  "city": {
+   "fa": "برلین",
+   "en": "Berlin"
+  },
+  "lat": 52.52,
+  "lon": 13.4,
+  "tier": "ECONOMIC",
+  "features": [
+   "STREAMING"
+  ],
+  "recommended": false,
+  "reach": "ONLINE",
+  "loadPercent": 38,
+  "pingMs": 64,
+  "jitterMs": 8,
+  "lossPercent": 0.4,
+  "throughputMbps": 66,
+  "successRate": 0.93
+ },
+ {
+  "id": "tr-01",
+  "name": "Turkey 01",
+  "country": {
+   "code": "TR",
+   "name": {
+    "fa": "ترکیه",
+    "en": "Turkey"
+   },
+   "lat": 39.0,
+   "lon": 35.0
+  },
+  "city": {
+   "fa": "استانبول",
+   "en": "Istanbul"
+  },
+  "lat": 41.01,
+  "lon": 28.98,
+  "tier": "VIP",
+  "features": [
+   "GAMING"
+  ],
+  "recommended": true,
+  "reach": "ONLINE",
+  "loadPercent": 40,
+  "pingMs": 52,
+  "jitterMs": 3,
+  "lossPercent": 0.1,
+  "throughputMbps": 71,
+  "successRate": 0.96
+ },
+ {
+  "id": "tr-02",
+  "name": "Turkey 02",
+  "country": {
+   "code": "TR",
+   "name": {
+    "fa": "ترکیه",
+    "en": "Turkey"
+   },
+   "lat": 39.0,
+   "lon": 35.0
+  },
+  "city": {
+   "fa": "استانبول",
+   "en": "Istanbul"
+  },
+  "lat": 41.01,
+  "lon": 28.98,
+  "tier": "ECONOMIC",
+  "features": [],
+  "recommended": false,
+  "reach": "ONLINE",
+  "loadPercent": 83,
+  "pingMs": 68,
+  "jitterMs": 14,
+  "lossPercent": 1.6,
+  "throughputMbps": 34,
+  "successRate": 0.84
+ },
+ {
+  "id": "tr-03",
+  "name": "Turkey 03",
+  "country": {
+   "code": "TR",
+   "name": {
+    "fa": "ترکیه",
+    "en": "Turkey"
+   },
+   "lat": 39.0,
+   "lon": 35.0
+  },
+  "city": {
+   "fa": "ازمیر",
+   "en": "Izmir"
+  },
+  "lat": 38.42,
+  "lon": 27.14,
+  "tier": "ECONOMIC",
+  "features": [
+   "GAMING"
+  ],
+  "recommended": false,
+  "reach": "ONLINE",
+  "loadPercent": 55,
+  "pingMs": 61,
+  "jitterMs": 6,
+  "lossPercent": 0.5,
+  "throughputMbps": 52,
+  "successRate": 0.91
+ },
+ {
+  "id": "fi-01",
+  "name": "Finland 01",
+  "country": {
+   "code": "FI",
+   "name": {
+    "fa": "فنلاند",
+    "en": "Finland"
+   },
+   "lat": 64.0,
+   "lon": 26.0
+  },
+  "city": {
+   "fa": "هلسینکی",
+   "en": "Helsinki"
+  },
+  "lat": 60.17,
+  "lon": 24.94,
+  "tier": "VIP",
+  "features": [
+   "STREAMING"
+  ],
+  "recommended": true,
+  "reach": "ONLINE",
+  "loadPercent": 22,
+  "pingMs": 84,
+  "jitterMs": 7,
+  "lossPercent": 0.2,
+  "throughputMbps": 104,
+  "successRate": 0.97
+ },
+ {
+  "id": "fi-02",
+  "name": "Finland 02",
+  "country": {
+   "code": "FI",
+   "name": {
+    "fa": "فنلاند",
+    "en": "Finland"
+   },
+   "lat": 64.0,
+   "lon": 26.0
+  },
+  "city": {
+   "fa": "هلسینکی",
+   "en": "Helsinki"
+  },
+  "lat": 60.17,
+  "lon": 24.94,
+  "tier": "ECONOMIC",
+  "features": [],
+  "recommended": false,
+  "reach": "ONLINE",
+  "loadPercent": 35,
+  "pingMs": 92,
+  "jitterMs": 9,
+  "lossPercent": 0.6,
+  "throughputMbps": 70,
+  "successRate": 0.92
+ },
+ {
+  "id": "nl-01",
+  "name": "Netherlands 01",
+  "country": {
+   "code": "NL",
+   "name": {
+    "fa": "هلند",
+    "en": "Netherlands"
+   },
+   "lat": 52.2,
+   "lon": 5.3
+  },
+  "city": {
+   "fa": "آمستردام",
+   "en": "Amsterdam"
+  },
+  "lat": 52.37,
+  "lon": 4.9,
+  "tier": "VIP",
+  "features": [
+   "GAMING",
+   "STREAMING"
+  ],
+  "recommended": false,
+  "reach": "ONLINE",
+  "loadPercent": 47,
+  "pingMs": 74,
+  "jitterMs": 6,
+  "lossPercent": 0.3,
+  "throughputMbps": 92,
+  "successRate": 0.95
+ },
+ {
+  "id": "nl-02",
+  "name": "Netherlands 02",
+  "country": {
+   "code": "NL",
+   "name": {
+    "fa": "هلند",
+    "en": "Netherlands"
+   },
+   "lat": 52.2,
+   "lon": 5.3
+  },
+  "city": {
+   "fa": "آمستردام",
+   "en": "Amsterdam"
+  },
+  "lat": 52.37,
+  "lon": 4.9,
+  "tier": "ECONOMIC",
+  "features": [
+   "STREAMING"
+  ],
+  "recommended": false,
+  "reach": "ONLINE",
+  "loadPercent": 66,
+  "pingMs": 81,
+  "jitterMs": 12,
+  "lossPercent": 1.1,
+  "throughputMbps": 54,
+  "successRate": 0.88
+ },
+ {
+  "id": "fr-01",
+  "name": "France 01",
+  "country": {
+   "code": "FR",
+   "name": {
+    "fa": "فرانسه",
+    "en": "France"
+   },
+   "lat": 46.6,
+   "lon": 2.4
+  },
+  "city": {
+   "fa": "پاریس",
+   "en": "Paris"
+  },
+  "lat": 48.86,
+  "lon": 2.35,
+  "tier": "VIP",
+  "features": [
+   "STREAMING"
+  ],
+  "recommended": false,
+  "reach": "ONLINE",
+  "loadPercent": 52,
+  "pingMs": 88,
+  "jitterMs": 9,
+  "lossPercent": 0.5,
+  "throughputMbps": 78,
+  "successRate": 0.93
+ },
+ {
+  "id": "fr-02",
+  "name": "France 02",
+  "country": {
+   "code": "FR",
+   "name": {
+    "fa": "فرانسه",
+    "en": "France"
+   },
+   "lat": 46.6,
+   "lon": 2.4
+  },
+  "city": {
+   "fa": "پاریس",
+   "en": "Paris"
+  },
+  "lat": 48.86,
+  "lon": 2.35,
+  "tier": "ECONOMIC",
+  "features": [],
+  "recommended": false,
+  "reach": "MAINTENANCE"
+ },
+ {
+  "id": "ru-01",
+  "name": "Russia 01",
+  "country": {
+   "code": "RU",
+   "name": {
+    "fa": "روسیه",
+    "en": "Russia"
+   },
+   "lat": 58.0,
+   "lon": 45.0
+  },
+  "city": {
+   "fa": "مسکو",
+   "en": "Moscow"
+  },
+  "lat": 55.75,
+  "lon": 37.62,
+  "tier": "ECONOMIC",
+  "features": [],
+  "recommended": false,
+  "reach": "ONLINE",
+  "loadPercent": 61,
+  "pingMs": 118,
+  "jitterMs": 19,
+  "lossPercent": 2.4,
+  "throughputMbps": 37,
+  "successRate": 0.79
+ },
+ {
+  "id": "ru-02",
+  "name": "Russia 02",
+  "country": {
+   "code": "RU",
+   "name": {
+    "fa": "روسیه",
+    "en": "Russia"
+   },
+   "lat": 58.0,
+   "lon": 45.0
+  },
+  "city": {
+   "fa": "مسکو",
+   "en": "Moscow"
+  },
+  "lat": 55.75,
+  "lon": 37.62,
+  "tier": "ECONOMIC",
+  "features": [],
+  "recommended": false,
+  "reach": "UNKNOWN"
+ },
+ {
+  "id": "us-01",
+  "name": "United States 01",
+  "country": {
+   "code": "US",
+   "name": {
+    "fa": "آمریکا",
+    "en": "United States"
+   },
+   "lat": 39.5,
+   "lon": -98.0
+  },
+  "city": {
+   "fa": "نیویورک",
+   "en": "New York"
+  },
+  "lat": 40.71,
+  "lon": -74.01,
+  "tier": "VIP",
+  "features": [
+   "STREAMING"
+  ],
+  "recommended": false,
+  "reach": "ONLINE",
+  "loadPercent": 42,
+  "pingMs": 172,
+  "jitterMs": 14,
+  "lossPercent": 0.8,
+  "throughputMbps": 88,
+  "successRate": 0.92
+ },
+ {
+  "id": "us-02",
+  "name": "United States 02",
+  "country": {
+   "code": "US",
+   "name": {
+    "fa": "آمریکا",
+    "en": "United States"
+   },
+   "lat": 39.5,
+   "lon": -98.0
+  },
+  "city": {
+   "fa": "لس‌آنجلس",
+   "en": "Los Angeles"
+  },
+  "lat": 34.05,
+  "lon": -118.24,
+  "tier": "ECONOMIC",
+  "features": [
+   "STREAMING"
+  ],
+  "recommended": false,
+  "reach": "ONLINE",
+  "loadPercent": 57,
+  "pingMs": 221,
+  "jitterMs": 24,
+  "lossPercent": 1.9,
+  "throughputMbps": 60,
+  "successRate": 0.86
+ }
+]

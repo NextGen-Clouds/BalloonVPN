@@ -1,0 +1,266 @@
+{
+ "daily": [
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  50
+ ],
+ "levels": {
+  "ROOKIE": 0,
+  "EXPLORER": 200,
+  "PILOT": 600,
+  "CAPTAIN": 1500,
+  "LEGEND": 4000
+ },
+ "levelCoins": {
+  "ROOKIE": 0,
+  "EXPLORER": 30,
+  "PILOT": 80,
+  "CAPTAIN": 200,
+  "LEGEND": 500
+ },
+ "missions": [
+  {
+   "id": "connect-today",
+   "title": {
+    "fa": "امروز یک بار وصل شو",
+    "en": "Connect once today"
+   },
+   "coins": 5,
+   "kind": "DAILY",
+   "action": "CONNECT"
+  },
+  {
+   "id": "test-servers",
+   "title": {
+    "fa": "سرورها رو تست کن",
+    "en": "Test the servers"
+   },
+   "coins": 5,
+   "kind": "DAILY",
+   "action": "SPEED_TEST"
+  },
+  {
+   "id": "first-connect",
+   "title": {
+    "fa": "اولین اتصال",
+    "en": "First connection"
+   },
+   "coins": 10,
+   "kind": "ONCE",
+   "action": "CONNECT",
+   "progress": 1,
+   "claimed": true
+  },
+  {
+   "id": "profile",
+   "title": {
+    "fa": "پروفایلت رو کامل کن",
+    "en": "Complete your profile"
+   },
+   "coins": 20,
+   "kind": "ONCE",
+   "action": "PROFILE"
+  },
+  {
+   "id": "first-buy",
+   "title": {
+    "fa": "اولین خرید",
+    "en": "First purchase"
+   },
+   "coins": 100,
+   "kind": "ONCE",
+   "action": "STORE",
+   "progress": 1,
+   "claimed": true
+  },
+  {
+   "id": "renew",
+   "title": {
+    "fa": "سرویست رو تمدید کن",
+    "en": "Renew a subscription"
+   },
+   "coins": 75,
+   "kind": "ONCE",
+   "action": "STORE"
+  },
+  {
+   "id": "invite",
+   "title": {
+    "fa": "یه دوست رو به بالون بیار",
+    "en": "Bring a friend to Balloon"
+   },
+   "coins": 200,
+   "kind": "ONCE",
+   "action": "REFERRAL",
+   "progress": 1
+  },
+  {
+   "id": "dress",
+   "title": {
+    "fa": "لباس بالونت رو عوض کن",
+    "en": "Change your Buddy's outfit"
+   },
+   "coins": 10,
+   "kind": "ONCE",
+   "action": "WARDROBE"
+  }
+ ],
+ "rewards": [
+  {
+   "id": "gb1",
+   "kind": "TRAFFIC",
+   "title": {
+    "fa": "۱ گیگ حجم اضافه",
+    "en": "1 GB extra"
+   },
+   "detail": {
+    "fa": "به سرویس فعالت اضافه می‌شه",
+    "en": "Added to your active subscription"
+   },
+   "cost": 120,
+   "amount": 1
+  },
+  {
+   "id": "gb5",
+   "kind": "TRAFFIC",
+   "title": {
+    "fa": "۵ گیگ حجم اضافه",
+    "en": "5 GB extra"
+   },
+   "detail": {
+    "fa": "به سرویس فعالت اضافه می‌شه",
+    "en": "Added to your active subscription"
+   },
+   "cost": 520,
+   "amount": 5
+  },
+  {
+   "id": "day3",
+   "kind": "DAYS",
+   "title": {
+    "fa": "۳ روز اعتبار بیشتر",
+    "en": "3 more days"
+   },
+   "detail": {
+    "fa": "به آخر سرویس فعالت اضافه می‌شه",
+    "en": "Added to the end of your active subscription"
+   },
+   "cost": 150,
+   "amount": 3
+  },
+  {
+   "id": "off10",
+   "kind": "DISCOUNT",
+   "title": {
+    "fa": "۱۰٪ تخفیف خرید بعدی",
+    "en": "10% off your next order"
+   },
+   "detail": {
+    "fa": "کد تخفیف CLUB10 برات فعال می‌شه",
+    "en": "Turns on the code CLUB10 for you"
+   },
+   "cost": 200,
+   "amount": 10
+  },
+  {
+   "id": "cash50",
+   "kind": "WALLET",
+   "title": {
+    "fa": "۵۰ هزار تومان اعتبار",
+    "en": "50,000 Toman credit"
+   },
+   "detail": {
+    "fa": "مستقیم توی کیف پولت",
+    "en": "Straight into your wallet"
+   },
+   "cost": 480,
+   "amount": 50000,
+   "stock": 12
+  },
+  {
+   "id": "space",
+   "kind": "OUTFIT",
+   "title": {
+    "fa": "لباس فضانوردی",
+    "en": "Astronaut suit"
+   },
+   "detail": {
+    "fa": "برای بالون خودت",
+    "en": "For your Buddy"
+   },
+   "cost": 400,
+   "itemId": "space"
+  },
+  {
+   "id": "aurora",
+   "kind": "THEME",
+   "title": {
+    "fa": "تم شفق قطبی",
+    "en": "Aurora theme"
+   },
+   "detail": {
+    "fa": "نور صفحه‌ی خانه رو عوض می‌کنه",
+    "en": "Changes the light on your home screen"
+   },
+   "cost": 250,
+   "itemId": "theme-aurora"
+  },
+  {
+   "id": "yalda",
+   "kind": "SEASONAL",
+   "title": {
+    "fa": "ست شب یلدا",
+    "en": "Yalda night set"
+   },
+   "detail": {
+    "fa": "دیوان حافظ و انار، فقط این روزها",
+    "en": "Hafez and a pomegranate, only these days"
+   },
+   "cost": 180,
+   "stock": 40,
+   "itemId": "yalda"
+  }
+ ],
+ "history": [
+  [
+   "ورود روزانه",
+   "Daily check-in",
+   5,
+   20
+  ],
+  [
+   "ورود روزانه",
+   "Daily check-in",
+   5,
+   44
+  ],
+  [
+   "خرید سارا با دعوت تو",
+   "Sara bought with your invitation",
+   200,
+   90
+  ],
+  [
+   "هودی آبی الکتریکی",
+   "Electric blue hoodie",
+   -150,
+   120
+  ],
+  [
+   "ورود هفت روز پشت‌سرهم",
+   "Seven days in a row",
+   50,
+   190
+  ],
+  [
+   "اولین خرید",
+   "First purchase",
+   100,
+   400
+  ]
+ ]
+}

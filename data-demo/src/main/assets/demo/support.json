@@ -1,0 +1,75 @@
+{
+ "tickets": [
+  {
+   "id": "T-2841",
+   "title": {
+    "fa": "سرعت شب‌ها",
+    "en": "Speed in the evenings"
+   },
+   "topic": "CONNECTION",
+   "state": "WAITING_FOR_USER",
+   "hoursAgo": 30,
+   "subscriptionName": "گوشی خودم",
+   "messages": [
+    [
+     true,
+     "از ساعت ۹ شب به بعد سرعت آلمان خیلی کم می‌شه.",
+     "After 9 pm the German servers get very slow.",
+     30
+    ],
+    [
+     false,
+     "ممنون که گفتی. ظرفیت VIP 01 رو بیشتر کردیم. امشب امتحان کن و بهمون بگو بهتر شده یا نه.",
+     "Thanks for telling us. We gave VIP 01 more capacity. Try it tonight and tell us whether it is better.",
+     9
+    ]
+   ]
+  },
+  {
+   "id": "T-2610",
+   "title": {
+    "fa": "رسید پرداخت",
+    "en": "Payment receipt"
+   },
+   "topic": "PAYMENT",
+   "state": "RESOLVED",
+   "hoursAgo": 300,
+   "messages": [
+    [
+     true,
+     "رسید خرید قبلی رو از کجا بگیرم؟",
+     "Where can I find the receipt for my last order?",
+     300
+    ],
+    [
+     false,
+     "از «حساب من» برو به «خریدها» و سفارش رو باز کن. رسید همون‌جاست.",
+     "Go to “Account”, then “Purchases”, and open the order. The receipt is there.",
+     298
+    ]
+   ]
+  }
+ ],
+ "chat": [
+  [
+   false,
+   "سلام! من از تیم بالونم. چه کمکی از دستم برمیاد؟",
+   "Hi! I'm from the Balloon team. How can I help?",
+   0.1
+  ]
+ ],
+ "answers": [
+  {
+   "fa": "ممنون، دارم بررسی می‌کنم.",
+   "en": "Thanks, let me check."
+  },
+  {
+   "fa": "می‌شه بگی با کدوم سرور این مشکل رو داری؟",
+   "en": "Which server do you see this with?"
+  },
+  {
+   "fa": "متوجه شدم. این رو به تیم فنی گفتم و همین‌جا خبرت می‌کنم.",
+   "en": "Got it. I have told the technical team and will let you know here."
+  }
+ ]
+}

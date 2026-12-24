@@ -1,0 +1,149 @@
+{
+ "components": [
+  {
+   "kind": "CORE",
+   "name": {
+    "fa": "زیرساخت اصلی",
+    "en": "Core infrastructure"
+   },
+   "health": "OPERATIONAL"
+  },
+  {
+   "kind": "API",
+   "name": {
+    "fa": "ارتباط برنامه",
+    "en": "App service"
+   },
+   "health": "OPERATIONAL"
+  },
+  {
+   "kind": "COUNTRY",
+   "countryCode": "DE",
+   "name": {
+    "fa": "آلمان",
+    "en": "Germany"
+   },
+   "health": "OPERATIONAL"
+  },
+  {
+   "kind": "COUNTRY",
+   "countryCode": "TR",
+   "name": {
+    "fa": "ترکیه",
+    "en": "Turkey"
+   },
+   "health": "OPERATIONAL"
+  },
+  {
+   "kind": "COUNTRY",
+   "countryCode": "FI",
+   "name": {
+    "fa": "فنلاند",
+    "en": "Finland"
+   },
+   "health": "OPERATIONAL"
+  },
+  {
+   "kind": "COUNTRY",
+   "countryCode": "NL",
+   "name": {
+    "fa": "هلند",
+    "en": "Netherlands"
+   },
+   "health": "OPERATIONAL"
+  },
+  {
+   "kind": "COUNTRY",
+   "countryCode": "FR",
+   "name": {
+    "fa": "فرانسه",
+    "en": "France"
+   },
+   "health": "MAINTENANCE"
+  },
+  {
+   "kind": "COUNTRY",
+   "countryCode": "RU",
+   "name": {
+    "fa": "روسیه",
+    "en": "Russia"
+   },
+   "health": "DEGRADED"
+  },
+  {
+   "kind": "COUNTRY",
+   "countryCode": "US",
+   "name": {
+    "fa": "آمریکا",
+    "en": "United States"
+   },
+   "health": "OPERATIONAL"
+  },
+  {
+   "kind": "PAYMENT",
+   "name": {
+    "fa": "پرداخت",
+    "en": "Payments"
+   },
+   "health": "OPERATIONAL"
+  },
+  {
+   "kind": "SUBSCRIPTION",
+   "name": {
+    "fa": "سرویس‌ها و اشتراک‌ها",
+    "en": "Subscriptions"
+   },
+   "health": "OPERATIONAL"
+  },
+  {
+   "kind": "SUPPORT",
+   "name": {
+    "fa": "پشتیبانی",
+    "en": "Support"
+   },
+   "health": "OPERATIONAL"
+  }
+ ],
+ "incidents": [
+  {
+   "id": "i1",
+   "title": {
+    "fa": "کندی سرورهای روسیه",
+    "en": "Slow servers in Russia"
+   },
+   "body": {
+    "fa": "بخشی از مسیر مسکو کند شده. اگر می‌تونی فعلاً از فنلاند استفاده کن.",
+    "en": "Part of the route to Moscow is slow. Use Finland for now if you can."
+   },
+   "started": 3,
+   "eta": 2
+  },
+  {
+   "id": "i2",
+   "title": {
+    "fa": "تعمیرات France 02",
+    "en": "Maintenance on France 02"
+   },
+   "body": {
+    "fa": "سرور داره به سخت‌افزار جدید منتقل می‌شه.",
+    "en": "The server is moving to new hardware."
+   },
+   "started": 1,
+   "eta": 5,
+   "planned": true
+  },
+  {
+   "id": "i3",
+   "title": {
+    "fa": "تأخیر در فعال‌سازی خریدها",
+    "en": "Slow activation of orders"
+   },
+   "body": {
+    "fa": "فعال شدن سرویس‌ها چند دقیقه طول می‌کشید. همه‌ی سفارش‌ها کامل شدن.",
+    "en": "New services took a few minutes to start. Every order has been completed."
+   },
+   "started": 80,
+   "resolved": 78
+  }
+ ]
+}
