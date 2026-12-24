@@ -1,0 +1,23 @@
+# What we don't keep
+
+We don't record your browsing history, the sites you visit, the content of your traffic or your searches.
+
+# What we need
+
+For the account: your mobile number or Telegram, plus your name and email if you enter them. For the service: the traffic used, the expiry date and the number of devices. For purchases: your orders and their payment status.
+
+# On your phone
+
+Your app PIN is kept only on this phone, in a form that can't be read back. The connection log also stays on the phone.
+
+# Reporting a problem
+
+Balloon Doctor's report is sent only if you agree, and you see its full text first. It holds no password, subscription link, key or browsing history. Crash reports are off unless you turn them on.
+
+# Erasing your data
+
+You can erase your account for good in Settings, Security and privacy, Delete account.
+
+# The demo
+
+This version sends nothing anywhere. Everything is made up and stays on your phone.

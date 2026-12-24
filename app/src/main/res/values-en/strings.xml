@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">Home</string>
+    <string name="tab_servers">Servers</string>
+    <string name="tab_store">Store</string>
+    <string name="tab_club">Club</string>
+    <string name="tab_profile">Account</string>
+    <string name="notify_title">Stay informed about your connection</string>
+    <string name="notify_text">With notifications you see the state and speed outside the app, and we tell you before your plan runs out.</string>
+    <string name="notify_yes">Allow</string>
+    <string name="notify_no">Not now</string>
+</resources>

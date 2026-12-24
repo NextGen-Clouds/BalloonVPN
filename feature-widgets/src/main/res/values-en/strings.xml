@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_small">Balloon: on and off</string>
+    <string name="widget_medium">Balloon: status</string>
+    <string name="widget_large">Balloon: status and plan</string>
+    <string name="widget_about">Connect and disconnect Balloon from your home screen</string>
+    <string name="tile_name">Balloon</string>
+    <string name="out_off">Off</string>
+    <string name="out_ready">Ready to fly</string>
+    <string name="out_connecting">Connecting…</string>
+    <string name="out_on">On</string>
+    <string name="out_reconnecting">Reconnecting…</string>
+    <string name="out_stopping">Disconnecting…</string>
+    <string name="out_problem">Couldn\'t connect</string>
+    <string name="out_expired">Plan expired</string>
+    <string name="out_empty">No traffic left</string>
+    <string name="out_no_plan">No plan</string>
+    <string name="out_offline">No internet</string>
+    <string name="out_connect">Connect</string>
+    <string name="out_disconnect">Disconnect</string>
+    <string name="out_server">Change server</string>
+    <string name="out_reconnect">Reconnect</string>
+    <string name="out_open">Open Balloon</string>
+    <string name="out_auto">Best server</string>
+    <string name="out_left">%s left</string>
+    <string name="out_until">Until %s</string>
+    <string name="out_demo">Demo</string>
+    <string name="channel_connection">Active connection</string>
+    <string name="channel_service">Plan and payments</string>
+    <string name="channel_support">Support replies</string>
+    <string name="channel_club">Club and rewards</string>
+    <string name="channel_offers">Offers</string>
+</resources>

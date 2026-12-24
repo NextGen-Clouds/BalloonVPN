@@ -51,7 +51,7 @@ class DemoStore(
     suspend fun reset() {
         val kept = _state.value.settings
         scenario.value = DemoScenario()
-        _state.value = DemoState(settings = DemoState().settings.copy(language = kept.language, theme = kept.theme))
+        _state.value = DemoState(settings = DemoState().settings.copy(language = kept.language, theme = kept.theme, accent = kept.accent))
         storage.save(_state.value)
     }
 

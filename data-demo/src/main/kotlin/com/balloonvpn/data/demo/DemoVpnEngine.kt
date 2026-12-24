@@ -9,6 +9,9 @@ import com.balloonvpn.core.domain.VpnEngine
 import com.balloonvpn.core.domain.VpnProblem
 import com.balloonvpn.core.domain.VpnState
 import com.balloonvpn.core.model.ConnectionMode
+import com.balloonvpn.core.model.LocalText
+import com.balloonvpn.core.model.Notice
+import com.balloonvpn.core.model.NoticeKind
 import com.balloonvpn.core.model.Server
 import com.balloonvpn.core.model.ServerChoice
 import com.balloonvpn.core.model.SubscriptionState
@@ -127,6 +130,8 @@ class DemoVpnEngine(
             delay(wait + 600)
             if (store.online.value && store.scenario.value.connection != DemoConnection.FAILS) {
                 if (store.scenario.value.connection == DemoConnection.DROPS) store.scenario.value = store.scenario.value.copy(connection = DemoConnection.WORKS)
+                val back = Notice(store.newId("n"), NoticeKind.CONNECTION, LocalText("دوباره وصل شدی", "You're back online"), LocalText("اتصالت به صورت خودکار برقرار شد", "Your connection was restored automatically"), store.clock.now())
+                store.update { it.copy(notices = listOf(back) + it.notices) }
                 return hold(target, since)
             }
             if (attempt >= 2 && settings.switchServerOnFailure && store.online.value) pick(setOf(server.id))?.let { target = it }

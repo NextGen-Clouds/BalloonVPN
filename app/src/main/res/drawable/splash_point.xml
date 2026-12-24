@@ -1,0 +1,4 @@
+<!-- The point of light the app's own opening grows from. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="240dp" android:height="240dp" android:viewportWidth="240" android:viewportHeight="240">
+    <path android:pathData="M120,117a3,3 0,1 0,0.01 0z" android:fillColor="#8FB7FF" />
+</vector>

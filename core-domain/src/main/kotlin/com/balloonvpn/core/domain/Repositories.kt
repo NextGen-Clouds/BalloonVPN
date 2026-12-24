@@ -146,6 +146,9 @@ interface SettingsRepository {
 /** The lock on the app itself. The PIN never leaves the phone and is not stored readably. */
 interface AppLock {
     val locked: StateFlow<Boolean>
+
+    /** After several wrong tries, the time (in epoch milliseconds) when the next one counts. */
+    val retryAt: StateFlow<Long>
     suspend fun setPin(pin: String)
     suspend fun clearPin()
     suspend fun unlock(pin: String): Boolean

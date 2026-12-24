@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_small">بالون: وصل و قطع</string>
+    <string name="widget_medium">بالون: وضعیت</string>
+    <string name="widget_large">بالون: وضعیت و اشتراک</string>
+    <string name="widget_about">اتصال و قطع سریع بالون از صفحه‌ی گوشی</string>
+    <string name="tile_name">بالون</string>
+    <string name="out_off">قطع</string>
+    <string name="out_ready">آماده‌ی پرواز</string>
+    <string name="out_connecting">در حال اتصال…</string>
+    <string name="out_on">وصل</string>
+    <string name="out_reconnecting">اتصال مجدد…</string>
+    <string name="out_stopping">در حال قطع…</string>
+    <string name="out_problem">وصل نشد</string>
+    <string name="out_expired">اعتبار تموم شده</string>
+    <string name="out_empty">حجم تموم شده</string>
+    <string name="out_no_plan">بدون سرویس</string>
+    <string name="out_offline">اینترنت قطعه</string>
+    <string name="out_connect">وصل شو</string>
+    <string name="out_disconnect">قطع کن</string>
+    <string name="out_server">تغییر سرور</string>
+    <string name="out_reconnect">اتصال مجدد</string>
+    <string name="out_open">باز کردن بالون</string>
+    <string name="out_auto">بهترین سرور</string>
+    <string name="out_left">%s مانده</string>
+    <string name="out_until">تا %s</string>
+    <string name="out_demo">نمایشی</string>
+    <string name="channel_connection">اتصال فعال</string>
+    <string name="channel_service">سرویس و پرداخت</string>
+    <string name="channel_support">پاسخ پشتیبانی</string>
+    <string name="channel_club">باشگاه و جایزه‌ها</string>
+    <string name="channel_offers">تخفیف‌ها</string>
+</resources>

@@ -57,6 +57,8 @@ class PinLock @Inject constructor(
     private val prefs = context.getSharedPreferences("app_lock", Context.MODE_PRIVATE)
     private val _locked = MutableStateFlow(prefs.contains(HASH))
     override val locked: StateFlow<Boolean> = _locked
+    private val _retryAt = MutableStateFlow(prefs.getLong(RETRY_AT, 0))
+    override val retryAt: StateFlow<Long> = _retryAt
 
     override suspend fun setPin(pin: String) {
         val salt = ByteArray(16).also(SecureRandom()::nextBytes)
@@ -71,13 +73,20 @@ class PinLock @Inject constructor(
     override suspend fun clearPin() {
         prefs.edit { clear() }
         _locked.value = false
+        _retryAt.value = 0
         settings.update { it.copy(pinSet = false, biometric = false) }
     }
 
     override suspend fun unlock(pin: String): Boolean {
         val salt = prefs.getString(SALT, null) ?: return true.also { _locked.value = false }
+        if (System.currentTimeMillis() < _retryAt.value) return false
         val saved = Base64.decode(prefs.getString(HASH, null), Base64.NO_WRAP)
         val right = MessageDigest.isEqual(saved, hash(pin, Base64.decode(salt, Base64.NO_WRAP)))
+        val misses = if (right) 0 else prefs.getInt(MISSES, 0) + 1
+        // five tries, then a wait that doubles from half a minute up to an hour
+        val wait = if (misses < 5) 0L else (30_000L shl (misses - 5).coerceAtMost(7)).coerceAtMost(3_600_000L)
+        _retryAt.value = if (wait == 0L) 0L else System.currentTimeMillis() + wait
+        prefs.edit { putInt(MISSES, misses).putLong(RETRY_AT, _retryAt.value) }
         if (right) _locked.value = false
         return right
     }
@@ -98,5 +107,7 @@ class PinLock @Inject constructor(
     private companion object {
         const val SALT = "salt"
         const val HASH = "hash"
+        const val MISSES = "misses"
+        const val RETRY_AT = "retry_at"
     }
 }

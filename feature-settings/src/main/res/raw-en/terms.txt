@@ -1,0 +1,23 @@
+# Accepting these terms
+
+By creating an account or using Balloon you accept these terms. If you disagree with any part, please don't use the service.
+
+# Your account
+
+You are responsible for your PIN, your subscription link and the devices on your account. Don't share your subscription link with people you don't know.
+
+# Plans, traffic and devices
+
+Each plan has a set length, traffic and number of devices, shown before you buy. The connection stops when the traffic or time runs out, and you can renew whenever you like.
+
+# Payments and refunds
+
+The final price is shown before you pay. If a payment succeeds but the plan isn't activated, the money is returned or the plan is activated. The exact refund conditions must be added here before release.
+
+# Fair use
+
+Using Balloon for attacks, spam, fraud or anything that harms others is not allowed and leads to the service being closed.
+
+# Quality
+
+We work to keep the connection stable, but speed and access also depend on your network and location, so we can't promise uninterrupted service.

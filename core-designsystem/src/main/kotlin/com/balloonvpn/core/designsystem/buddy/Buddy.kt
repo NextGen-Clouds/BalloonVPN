@@ -1,13 +1,19 @@
 package com.balloonvpn.core.designsystem.buddy
 
+import android.content.res.Resources
+import android.graphics.Bitmap
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -18,22 +24,27 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import com.balloonvpn.core.designsystem.R
 import com.balloonvpn.core.designsystem.theme.Balloon
 import kotlin.math.PI
@@ -189,38 +200,10 @@ fun Buddy(
         }
     }
 
-    val hat = when (style.occasion) {
-        "yalda", "balloonday", null -> null
-        else -> style.occasion
-    }
-    val worn = remember(style, mood, hat) {
-        buildList {
-            if (style.outfit == "ninja") add("headband")
-            style.accessory?.takeIf { hat == null || it !in setOf("cap", "crown") }?.let(::add)
-            (if (mood == BuddyMood.SLEEPY && hat == null) "nightcap" else hat)?.let(::add)
-        }
-    }
-    val layers = remember(style.outfit, worn) {
-        val o = style.outfit
-        listOf("base_$o", "collar_$o", "arm_l_$o", "arm_r_$o", "open_l_$o", "open_r_$o", "head") +
-            worn.map { "acc_$it" } + (if ("backpack" in worn) listOf("acc_backpack_back") else emptyList()) +
-            List(BuddyRig.LEG_FRAMES) { "legs_${o}_%02d".format(java.util.Locale.ROOT, it) }
-    }
-    val pictures = rememberPictures(remember(layers) { layers.map { BuddyRig.parts.getValue(it).image } })
-    val prop = when (mood) {
-        BuddyMood.RAINED_ON -> R.drawable.prop_cloud
-        BuddyMood.OUT_OF_TIME -> R.drawable.prop_clock
-        BuddyMood.OUT_OF_AIR -> R.drawable.prop_empty_balloon
-        BuddyMood.WORKING -> R.drawable.prop_laptop
-        BuddyMood.HOLDING_CARD -> R.drawable.prop_bank_card
-        BuddyMood.HOLDING_BALLOON -> R.drawable.prop_balloon
-        else -> when (style.occasion) {
-            "balloonday" -> R.drawable.prop_balloon
-            "yalda" -> R.drawable.prop_yalda
-            "nowruz" -> R.drawable.prop_haftsin
-            else -> null
-        }
-    }
+    val worn = remember(style, mood) { worn(mood, style) }
+    val layers = remember(style.outfit, worn) { layers(style.outfit, worn) }
+    val pictures = rememberPictures(layers)
+    val prop = prop(mood, style)
     val propPicture = prop?.let { rememberPicture(it) }
     val seconds = rememberSeconds(moving)
     val path = remember { Path() }
@@ -229,66 +212,122 @@ fun Buddy(
 
     Canvas(modifier.aspectRatio(1f)) {
         val ready = pictures ?: return@Canvas
-        val unit = BuddyRig.UNIT
-        val s = seconds.value
-        val airborne = (lift / .34f).coerceIn(0f, 1f)
-        // one float cycle takes 4 seconds; on the ground he only breathes
-        val wave = sin(s * 2 * PI.toFloat() / 4f)
-        val up = lift * unit + wave * airborne * 16f
-        val breath = sin(s * 2 * PI.toFloat() / 3.4f)
-        val glance = if (mood == BuddyMood.SEARCHING || mood == BuddyMood.WORRIED) sin(s * 1.7f).let { it * abs(it) } * .11f else 0f
-        val sway = sin(s * 2 * PI.toFloat() / 5f) * (1.2f + airborne * 2.4f)
-        val hello = if (mood == BuddyMood.WAVING) sin(s * 7f) * 13f else 0f
-        val joy = if (mood == BuddyMood.CHEERING) sin(s * 6f) * 7f else 0f
+        paint(mood, pose, Joints(bend, lift, left, right, tilt, lookX, lookY, brows), Look(from, to, morph.value, lids.value), seconds.value, outfit, worn, ready, propPicture, if (shadow) shadowColor else null, moving, path)
+    }
+}
 
-        fun DrawScope.layer(name: String) {
-            val part = BuddyRig.parts.getValue(name)
-            val image = ready[part.image] ?: return
-            drawImage(image, topLeft = Offset(part.x.toFloat(), part.y.toFloat()))
+/** Buddy as one still picture, for places Compose cannot draw in: widgets and notifications. */
+fun buddyPicture(resources: Resources, mood: BuddyMood, style: BuddyStyle, size: Int): Bitmap {
+    val pose = pose(mood)
+    val worn = worn(mood, style)
+    val images = layers(style.outfit, worn).associateWith { BuddyImages.decode(resources, it) }
+    val prop = prop(mood, style)?.let { BuddyImages.decode(resources, it) }
+    val eyes = eyeShape(pose.eyes)
+    val picture = ImageBitmap(size, size)
+    CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(picture), Size(size.toFloat(), size.toFloat())) {
+        paint(mood, pose, Joints(pose.bend, pose.lift, pose.left, pose.right, pose.tilt, pose.lookX, pose.lookY, if (pose.brows) 1f else 0f), Look(eyes, eyes, 1f, 1f), 0f, style.outfit, worn, images, prop, null, false, Path())
+    }
+    return picture.asAndroidBitmap()
+}
+
+/** Where every joint is at this moment. */
+private class Joints(val bend: Float, val lift: Float, val left: Float, val right: Float, val tilt: Float, val lookX: Float, val lookY: Float, val brows: Float)
+
+/** The shape of the eyes, on the way from one to another. */
+private class Look(val from: FloatArray, val to: FloatArray, val morph: Float, val lids: Float)
+
+private fun worn(mood: BuddyMood, style: BuddyStyle): List<String> {
+    val hat = style.occasion?.takeIf { it != "yalda" && it != "balloonday" }
+    return buildList {
+        if (style.outfit == "ninja") add("headband")
+        style.accessory?.takeIf { hat == null || it !in setOf("cap", "crown") }?.let(::add)
+        (if (mood == BuddyMood.SLEEPY && hat == null) "nightcap" else hat)?.let(::add)
+    }
+}
+
+private fun layers(outfit: String, worn: List<String>): List<Int> = (
+    listOf("base_$outfit", "collar_$outfit", "arm_l_$outfit", "arm_r_$outfit", "open_l_$outfit", "open_r_$outfit", "head") +
+        worn.map { "acc_$it" } + (if ("backpack" in worn) listOf("acc_backpack_back") else emptyList()) +
+        List(BuddyRig.LEG_FRAMES) { "legs_${outfit}_%02d".format(java.util.Locale.ROOT, it) }
+    ).map { BuddyRig.parts.getValue(it).image }
+
+@DrawableRes
+private fun prop(mood: BuddyMood, style: BuddyStyle): Int? = when (mood) {
+    BuddyMood.RAINED_ON -> R.drawable.prop_cloud
+    BuddyMood.OUT_OF_TIME -> R.drawable.prop_clock
+    BuddyMood.OUT_OF_AIR -> R.drawable.prop_empty_balloon
+    BuddyMood.WORKING -> R.drawable.prop_laptop
+    BuddyMood.HOLDING_CARD -> R.drawable.prop_bank_card
+    BuddyMood.HOLDING_BALLOON -> R.drawable.prop_balloon
+    else -> when (style.occasion) {
+        "balloonday" -> R.drawable.prop_balloon
+        "yalda" -> R.drawable.prop_yalda
+        "nowruz" -> R.drawable.prop_haftsin
+        else -> null
+    }
+}
+
+private fun DrawScope.paint(
+    mood: BuddyMood, pose: Pose, j: Joints, look: Look, s: Float, outfit: String, worn: List<String>, ready: Map<Int, ImageBitmap>, propPicture: ImageBitmap?, shadow: Color?, moving: Boolean, path: Path,
+) {
+    val unit = BuddyRig.UNIT
+    val airborne = (j.lift / .34f).coerceIn(0f, 1f)
+    // one float cycle takes 4 seconds; on the ground he only breathes
+    val wave = sin(s * 2 * PI.toFloat() / 4f)
+    val up = j.lift * unit + wave * airborne * 16f
+    val breath = sin(s * 2 * PI.toFloat() / 3.4f)
+    val glance = if (mood == BuddyMood.SEARCHING || mood == BuddyMood.WORRIED) sin(s * 1.7f).let { it * abs(it) } * .11f else 0f
+    val sway = sin(s * 2 * PI.toFloat() / 5f) * (1.2f + airborne * 2.4f)
+    val hello = if (mood == BuddyMood.WAVING) sin(s * 7f) * 13f else 0f
+    val joy = if (mood == BuddyMood.CHEERING) sin(s * 6f) * 7f else 0f
+
+    fun DrawScope.layer(name: String) {
+        val part = BuddyRig.parts.getValue(name)
+        val image = ready[part.image] ?: return
+        drawImage(image, topLeft = Offset(part.x.toFloat(), part.y.toFloat()))
+    }
+
+    withTransform({ scale(size.width / BuddyRig.CANVAS, size.height / BuddyRig.CANVAS, Offset.Zero) }) {
+        val sitting = j.bend > .5f
+        if (shadow != null) {
+            val ground = if (sitting) BuddyRig.SEAT.y + 62f else BuddyRig.SOLES.y + 22f
+            val w = 330f * (1 - airborne * .45f)
+            drawOval(
+                Brush.radialGradient(listOf(shadow.copy(alpha = .55f - airborne * .3f), Color.Transparent), Offset(512f, ground), w / 2),
+                Offset(512f - w / 2, ground - w * .10f), Size(w, w * .2f),
+            )
         }
+        translate(0f, -up) {
+            if (propPicture != null) backProp(mood, propPicture, s, up, j.bend, hand(j.right - sway + joy))
+            if ("backpack" in worn) layer("acc_backpack_back")
+            val frame = (j.bend * (BuddyRig.LEG_FRAMES - 1)).roundToInt().coerceIn(0, BuddyRig.LEG_FRAMES - 1)
+            val legs = "legs_${outfit}_" + frame.toString().padStart(2, '0')
+            if (j.bend <= .3f) rotate(sway * airborne, BuddyRig.SEAT) { layer(legs) }
+            scale(1f, 1f + breath * .006f, BuddyRig.SEAT) { layer("base_$outfit") }
 
-        withTransform({ scale(size.width / BuddyRig.CANVAS, size.height / BuddyRig.CANVAS, Offset.Zero) }) {
-            val sitting = bend > .5f
-            if (shadow) {
-                val ground = if (sitting) BuddyRig.SEAT.y + 62f else BuddyRig.SOLES.y + 22f
-                val w = 330f * (1 - airborne * .45f)
-                drawOval(
-                    Brush.radialGradient(listOf(shadowColor.copy(alpha = .55f - airborne * .3f), Color.Transparent), Offset(512f, ground), w / 2),
-                    Offset(512f - w / 2, ground - w * .10f), Size(w, w * .2f),
-                )
+            val l = j.left + sway + hello + joy
+            val r = j.right - sway + joy
+            fun arm(angle: Float, side: Int) {
+                val name = (if (side < 0) (if (pose.openLeft) "open_l" else "arm_l") else if (pose.openRight) "open_r" else "arm_r") + "_$outfit"
+                // the layer hangs at 26 degrees; a positive angle lifts the hand away from the body
+                rotate(if (side < 0) angle else -angle, if (side < 0) BuddyRig.SHOULDER_LEFT else BuddyRig.SHOULDER_RIGHT) { layer(name) }
             }
-            translate(0f, -up) {
-                if (propPicture != null) backProp(mood, propPicture, s, up, bend, hand(right - sway + joy))
-                if ("backpack" in worn) layer("acc_backpack_back")
-                val frame = (bend * (BuddyRig.LEG_FRAMES - 1)).roundToInt().coerceIn(0, BuddyRig.LEG_FRAMES - 1)
-                val legs = "legs_${outfit}_" + frame.toString().padStart(2, '0')
-                if (bend <= .3f) rotate(sway * airborne, BuddyRig.SEAT) { layer(legs) }
-                scale(1f, 1f + breath * .006f, BuddyRig.SEAT) { layer("base_$outfit") }
+            arm(l, -1)
+            arm(r, 1)
+            if ("backpack" in worn) layer("acc_backpack")
+            if ("stethoscope" in worn) layer("acc_stethoscope")
+            if (j.bend > .3f) layer(legs)
 
-                val l = left + sway + hello + joy
-                val r = right - sway + joy
-                fun arm(angle: Float, side: Int) {
-                    val name = (if (side < 0) (if (pose.openLeft) "open_l" else "arm_l") else if (pose.openRight) "open_r" else "arm_r") + "_$outfit"
-                    // the layer hangs at 26 degrees; a positive angle lifts the hand away from the body
-                    rotate(if (side < 0) angle else -angle, if (side < 0) BuddyRig.SHOULDER_LEFT else BuddyRig.SHOULDER_RIGHT) { layer(name) }
+            rotate(j.tilt + breath * .5f + wave * airborne * 1.6f, BuddyRig.NECK) {
+                translate(0f, breath * 2f) {
+                    layer("head")
+                    drawEyes(path, look.from, look.to, look.morph, look.lids, (j.lookX + glance) * unit, j.lookY * unit, j.brows)
+                    worn.forEach { if (it != "backpack" && it != "stethoscope") layer("acc_$it") }
                 }
-                arm(l, -1)
-                arm(r, 1)
-                if ("backpack" in worn) layer("acc_backpack")
-                if ("stethoscope" in worn) layer("acc_stethoscope")
-                if (bend > .3f) layer(legs)
-
-                rotate(tilt + breath * .5f + wave * airborne * 1.6f, BuddyRig.NECK) {
-                    translate(0f, breath * 2f) {
-                        layer("head")
-                        drawEyes(path, from, to, morph.value, lids.value, (lookX + glance) * unit, lookY * unit, brows)
-                        worn.forEach { if (it != "backpack" && it != "stethoscope") layer("acc_$it") }
-                    }
-                }
-                layer("collar_$outfit")
-                if (propPicture != null) frontProp(mood, propPicture, s, hand(r))
-                if (mood == BuddyMood.SLEEPY) sleepLetters(s, moving)
             }
+            layer("collar_$outfit")
+            if (propPicture != null) frontProp(mood, propPicture, s, hand(r))
+            if (mood == BuddyMood.SLEEPY) sleepLetters(s, moving)
         }
     }
 }

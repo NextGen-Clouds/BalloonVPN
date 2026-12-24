@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">BalloonVPN</string>
+    <string name="tab_home">خانه</string>
+    <string name="tab_servers">سرورها</string>
+    <string name="tab_store">فروشگاه</string>
+    <string name="tab_club">باشگاه</string>
+    <string name="tab_profile">حساب من</string>
+    <string name="notify_title">از اتصالت باخبر باش</string>
+    <string name="notify_text">با اجازه‌ی اعلان، وضعیت و سرعت اتصال رو بیرون از برنامه هم می‌بینی و قبل از تموم شدن سرویست خبرت می‌کنیم.</string>
+    <string name="notify_yes">اجازه می‌دم</string>
+    <string name="notify_no">فعلاً نه</string>
+</resources>

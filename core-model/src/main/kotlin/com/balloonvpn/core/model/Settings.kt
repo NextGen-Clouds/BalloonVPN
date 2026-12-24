@@ -6,6 +6,9 @@ enum class AppLanguage(val tag: String) { PERSIAN("fa"), ENGLISH("en") }
 
 enum class ThemeChoice { DARK, LIGHT, SYSTEM }
 
+/** The brand colour of buttons and lights. */
+enum class AccentChoice { BLUE, VIOLET }
+
 enum class Protocol { AUTO, VLESS, VMESS, TROJAN, SHADOWSOCKS }
 
 enum class DnsChoice { AUTO, CLOUDFLARE, GOOGLE, QUAD9, CUSTOM }
@@ -21,6 +24,7 @@ enum class DomesticRoute { DIRECT, TUNNEL }
 data class Settings(
     val language: AppLanguage = AppLanguage.PERSIAN,
     val theme: ThemeChoice = ThemeChoice.DARK,
+    val accent: AccentChoice = AccentChoice.BLUE,
     val onboarded: Boolean = false,
 
     val connectOnLaunch: Boolean = false,
