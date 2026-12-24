@@ -11,7 +11,6 @@
     <string name="badge_popular">Most popular</string>
     <string name="badge_value">Best value</string>
     <string name="badge_offer">Special offer</string>
-    <string name="plan_name">%1$s, %2$s</string>
     <string name="plan_per_gb">%s per GB</string>
     <string name="plan_discount">%s off</string>
     <string name="plan_buy">Choose plan</string>
@@ -51,7 +50,6 @@
     <string name="checkout_total">Total</string>
     <string name="checkout_pay">Pay %s</string>
     <string name="checkout_pay_wallet">Confirm and pay from wallet</string>
-    <string name="checkout_sign_in">Sign in to buy</string>
     <string name="checkout_sign_in_text">Your order and plan are kept in your account, so you can always restore them.</string>
     <string name="checkout_sign_in_go">Sign in or create an account</string>
     <string name="checkout_safe">Payment and activation are confirmed by Balloon\'s server</string>
@@ -107,5 +105,4 @@
     <string name="orders_empty">No orders yet</string>
     <string name="orders_empty_text">Your orders and their status are kept here</string>
     <string name="orders_see_plans">See plans</string>
-    <string name="order_coins">Coins from this order: %s</string>
 </resources>

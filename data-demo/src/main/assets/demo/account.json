@@ -126,7 +126,14 @@
    false
   ]
  ],
- "wallet": {
+ "orders": [
+    ["vip-1m-50", "WALLET", 168, "SUCCESSFUL", "sub-7F3A21"],
+    ["economic-1m-10", "GATEWAY", 401, "REFUNDED", null],
+    ["vip-1m-20", "GATEWAY", 432, "SUCCESSFUL", "sub-55B7D4"],
+    ["economic-1m-60", "GATEWAY", 672, "SUCCESSFUL", "sub-19C0E8"],
+    ["economic-1m-30", "CARD_TRANSFER", 984, "SUCCESSFUL", "sub-02AA90"]
+  ],
+  "wallet": {
   "balance": 185000,
   "transactions": [
    [

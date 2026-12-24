@@ -27,12 +27,10 @@
     <string name="tx_reward">Reward</string>
     <string name="tx_gift">Gift</string>
     <string name="tx_adjustment">Adjustment</string>
-    <string name="tx_type">Type</string>
     <string name="tx_amount">Amount</string>
     <string name="tx_after">Balance afterwards</string>
     <string name="tx_date">Date</string>
     <string name="tx_id">Transaction ID</string>
-    <string name="tx_order">Related order</string>
     <string name="tx_order_open">See the order</string>
     <string name="filter_in">Received</string>
     <string name="filter_out">Paid</string>

@@ -81,7 +81,8 @@ fun OnboardingScreen(onDone: () -> Unit) {
     BackHandler(pager.currentPage > 0) { scope.launch { pager.animateScrollToPage(pager.currentPage - 1, animationSpec = slow) } }
     Column(Modifier.fillMaxSize().sky(strength = 1.4f).systemBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
-            Wordmark(Modifier.padding(start = 8.dp).weight(1f), size = 18.sp, mark = true)
+            Wordmark(Modifier.padding(start = 8.dp), size = 18.sp, mark = true)
+            Spacer(Modifier.weight(1f))
             AnimatedVisibility(!last, enter = fadeIn(), exit = fadeOut()) { BalloonButton(stringResource(R.string.intro_skip), onDone, kind = ButtonKind.QUIET, compact = true) }
         }
         HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth(), beyondViewportPageCount = 1) { page ->
@@ -89,7 +90,8 @@ fun OnboardingScreen(onDone: () -> Unit) {
             val live = pager.settledPage == page || abs(offset) < .99f
             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
                 BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    val side = minOf(maxWidth, maxHeight).coerceAtMost(460.dp)
+                    // the world reaches out of its square, 38 % of it above and below together
+                    val side = minOf(maxWidth, maxHeight / 1.38f, 460.dp)
                     Box(Modifier.size(side).graphicsLayer { val s = 1f - .16f * abs(offset); scaleX = s; scaleY = s }, contentAlignment = Alignment.Center) {
                         when (page) {
                             0 -> World(side, offset, live)

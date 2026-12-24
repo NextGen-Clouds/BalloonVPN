@@ -27,12 +27,10 @@
     <string name="tx_reward">پاداش</string>
     <string name="tx_gift">هدیه</string>
     <string name="tx_adjustment">اصلاح</string>
-    <string name="tx_type">نوع</string>
     <string name="tx_amount">مبلغ</string>
     <string name="tx_after">موجودی بعد از تراکنش</string>
     <string name="tx_date">زمان</string>
     <string name="tx_id">شناسه تراکنش</string>
-    <string name="tx_order">سفارش مرتبط</string>
     <string name="tx_order_open">مشاهده سفارش</string>
     <string name="filter_in">دریافت</string>
     <string name="filter_out">پرداخت</string>

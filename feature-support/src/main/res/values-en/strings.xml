@@ -74,7 +74,6 @@
     <string name="check_profile">Plan information</string>
     <string name="check_advice">Suggestion</string>
     <string name="result_waiting">Waiting</string>
-    <string name="result_running">Checking</string>
     <string name="result_good">Good</string>
     <string name="result_warning">Needs attention</string>
     <string name="result_bad">Problem</string>

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -72,7 +73,10 @@ internal fun ServerMap(state: ServersState, bottom: PaddingValues, onPick: (Serv
                 globe, points, stringResource(R.string.map_label), Modifier.fillMaxSize(), selected = shown?.country?.code, home = iran,
                 routes = listOfNotNull(points.firstOrNull { it.id == shown?.country?.code }), connected = live, onSelect = { code = it },
             )
-            Text(stringResource(R.string.map_hint), Modifier.padding(top = 12.dp), style = Balloon.type.caption, color = Balloon.colors.text3)
+            Text(
+                stringResource(R.string.map_hint), Modifier.padding(top = 8.dp).clip(CircleShape).background(Balloon.colors.background.copy(alpha = .78f)).padding(horizontal = 12.dp, vertical = 4.dp),
+                style = Balloon.type.caption, color = Balloon.colors.text2,
+            )
         }
         Column(Modifier.widthIn(max = Dimens.maxWidth), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             LazyRow(contentPadding = PaddingValues(horizontal = Dimens.margin), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

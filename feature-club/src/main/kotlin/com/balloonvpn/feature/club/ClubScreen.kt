@@ -246,7 +246,7 @@ private fun Hero(club: Club, rain: Int, onLevels: () -> Unit) {
                     Text(stringResource(p.level.words), Modifier.weight(1f), style = Balloon.type.body.copy(fontWeight = FontWeight.Bold), color = Color.White)
                     Text(stringResource(R.string.club_points, f.n(p.points)), style = Balloon.type.caption, color = Color(0xFFC3D2F5))
                 }
-                ProgressBar(p.fraction, color = c.gold, track = Color.White.copy(alpha = .16f))
+                ProgressBar(p.fraction, color = Color(0xFFFFD36A), track = Color.White.copy(alpha = .16f))
                 val next = Level.entries.getOrNull(p.level.ordinal + 1)
                 val goal = p.next
                 Text(

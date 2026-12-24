@@ -70,6 +70,7 @@ import com.balloonvpn.core.designsystem.component.StatePanel
 import com.balloonvpn.core.designsystem.component.Tick
 import com.balloonvpn.core.designsystem.component.ToastKind
 import com.balloonvpn.core.designsystem.component.narrow
+import com.balloonvpn.core.designsystem.component.rememberTyped
 import com.balloonvpn.core.designsystem.component.sky
 import com.balloonvpn.core.designsystem.component.tap
 import com.balloonvpn.core.designsystem.icon.BalloonIcons
@@ -153,9 +154,10 @@ private fun ServerList(
     ) {
         item("search") {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                val (query, search) = rememberTyped(state.query, model::search)
                 Field(
-                    state.query, model::search, stringResource(Ui.string.search), hint = stringResource(R.string.servers_search), icon = BalloonIcons.Search, showLabel = false, ime = ImeAction.Search,
-                    trailing = if (state.query.isNotEmpty()) ({ IconTap(BalloonIcons.Close, stringResource(Ui.string.clear), { model.search("") }, filled = false, size = 36.dp) }) else null,
+                    query, search, stringResource(Ui.string.search), hint = stringResource(R.string.servers_search), icon = BalloonIcons.Search, showLabel = false, ime = ImeAction.Search,
+                    trailing = if (query.isNotEmpty()) ({ IconTap(BalloonIcons.Close, stringResource(Ui.string.clear), { search("") }, filled = false, size = 36.dp) }) else null,
                 )
                 ChipRow(
                     listOf(

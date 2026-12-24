@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -253,7 +254,7 @@ fun ExtraTrafficScreen(id: String, model: SubscriptionsViewModel = hiltViewModel
     val state by model.state.collectAsStateWithLifecycle()
     val nav = LocalNavigator.current
     val f = fmt
-    var amount by rememberSaveable { mutableStateOf(10) }
+    var amount by rememberSaveable { mutableIntStateOf(10) }
     val sub = state.load.valueOrNull?.firstOrNull { it.id == id }
     Page(
         stringResource(R.string.extra_title), nav::back, stringResource(Ui.string.back),

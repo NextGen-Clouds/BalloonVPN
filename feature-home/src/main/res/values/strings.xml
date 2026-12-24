@@ -2,7 +2,6 @@
 <resources>
     <string name="home_hello">سلام %s</string>
     <string name="home_hello_guest">سلام</string>
-    <string name="home_guest">مهمان</string>
     <string name="home_notices">اعلان‌ها</string>
     <string name="home_notices_unread">اعلان‌ها، %s خوانده‌نشده</string>
     <string name="home_coins">%s سکه‌ی بالون</string>

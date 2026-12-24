@@ -5,7 +5,6 @@
     <string name="widget_large">بالون: وضعیت و اشتراک</string>
     <string name="widget_about">اتصال و قطع سریع بالون از صفحه‌ی گوشی</string>
     <string name="tile_name">بالون</string>
-    <string name="out_off">قطع</string>
     <string name="out_ready">آماده‌ی پرواز</string>
     <string name="out_connecting">در حال اتصال…</string>
     <string name="out_on">وصل</string>
@@ -20,7 +19,6 @@
     <string name="out_disconnect">قطع کن</string>
     <string name="out_server">تغییر سرور</string>
     <string name="out_reconnect">اتصال مجدد</string>
-    <string name="out_open">باز کردن بالون</string>
     <string name="out_auto">بهترین سرور</string>
     <string name="out_left">%s مانده</string>
     <string name="out_until">تا %s</string>

@@ -5,7 +5,6 @@
     <string name="club_sign_in">The club is waiting for you</string>
     <string name="club_sign_in_text">Sign in to collect coins and earn rewards.</string>
     <string name="club_sign_in_go">Sign in</string>
-    <string name="club_level">Your level</string>
     <string name="level_rookie">Rookie</string>
     <string name="level_explorer">Explorer</string>
     <string name="level_pilot">Pilot</string>
@@ -56,7 +55,6 @@
     <string name="wearing">Wearing</string>
     <string name="take_off">Take off</string>
     <string name="buy_for">Buy for %s coins</string>
-    <string name="none">None</string>
     <string name="worn_message">New look saved</string>
     <string name="bought_message">It\'s yours!</string>
     <string name="rarity_common">Common</string>
@@ -67,8 +65,6 @@
     <string name="locked_vip">For VIP members</string>
     <string name="locked_season">Out of season</string>
     <string name="owned">Owned</string>
-    <string name="preview">Preview</string>
-    <string name="wardrobe_sign_in">Sign in to buy and save looks</string>
     <string name="ref_title">Bring your friends to Balloon</string>
     <string name="ref_text">You both get a reward for every friend who joins</string>
     <string name="ref_code">Your invite code</string>

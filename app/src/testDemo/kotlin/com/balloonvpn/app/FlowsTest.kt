@@ -1,25 +1,29 @@
 package com.balloonvpn.app
 
 import androidx.annotation.StringRes
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeTimeoutException
-import androidx.compose.ui.test.SemanticsNodeInteraction
-import androidx.compose.ui.test.isRoot
-import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.unit.dp
 import com.balloonvpn.core.domain.VpnState
 import com.balloonvpn.core.domain.busyOrOn
 import com.balloonvpn.core.domain.valueOrNull
@@ -31,6 +35,7 @@ import com.balloonvpn.core.ui.inLanguage
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltTestApplication
+import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -49,7 +54,6 @@ import com.balloonvpn.feature.home.R as Home
 import com.balloonvpn.feature.onboarding.R as Intro
 import com.balloonvpn.feature.settings.R as Prefs
 import com.balloonvpn.feature.store.R as Store
-import javax.inject.Inject
 
 /** The app as a person uses it: the real window, the real navigation, one tap after another. */
 abstract class Flows {
@@ -140,6 +144,13 @@ class ConnectionFlowTest : Flows() {
         tap(say(Home.string.error_retry))
         tap(say(Ui.string.perm_allow))
         see(say(Home.string.on_title))
+    }
+
+    @Test
+    fun `the part of the power button below the circle answers too`() {
+        arrive()
+        compose.onNodeWithContentDescription(say(Home.string.orb_label)).performTouchInput { click(bottomCenter + Offset(0f, 14.dp.toPx())) }
+        see(say(Ui.string.perm_title))
     }
 
     @Test

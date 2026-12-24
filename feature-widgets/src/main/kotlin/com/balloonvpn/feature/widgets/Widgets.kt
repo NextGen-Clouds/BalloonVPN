@@ -127,11 +127,14 @@ private fun Large(words: Context, s: OutsideState, on: Boolean, traffic: TunnelT
         if (s.vpn is VpnState.Connected && s.showSpeed && down != null && up != null) Text("\u2066↓ ${down.first} ${down.second}  ↑ ${up.first} ${up.second}\u2069", style = TextStyle(bright, 12.sp, FontWeight.Medium), maxLines = 1)
         if (sub != null) {
             val left = words.getString(R.string.out_left, f.size(sub.remaining))
-            Text(left + " · " + words.getString(R.string.out_until, f.date(sub.expiresAt, year = false)), style = TextStyle(soft, 11.sp), maxLines = 1)
+            Text((left + " · " + words.getString(R.string.out_until, f.date(sub.expiresAt, year = false))).inOrder(s), style = TextStyle(soft, 11.sp), maxLines = 1)
         }
         Toggle(words, on, GlanceModifier.fillMaxWidth().padding(top = 8.dp))
     }
 }
+
+/** The launcher lays a widget out in the phone's language. A Persian line that starts with a number keeps its order. */
+private fun String.inOrder(s: OutsideState) = if (s.language == AppLanguage.PERSIAN) "\u2067$this\u2069" else this
 
 private fun place(words: Context, s: OutsideState): String {
     val f = Format(words.resources, s.language == AppLanguage.PERSIAN)

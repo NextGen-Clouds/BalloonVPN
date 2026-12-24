@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -139,7 +140,8 @@ fun Orb(vpn: VpnState, mood: BuddyMood, style: BuddyStyle, size: Dp, label: Stri
             drawPath(string, c.light.copy(alpha = .30f + .4f * light), style = Stroke(1.6.dp.toPx(), cap = StrokeCap.Round))
         }
         Buddy(mood, Modifier.size(size * 1.06f).offset(y = size * -.045f), style)
-        PowerMark(vpn, ring, Modifier.align(Alignment.Center).offset(y = size * .5f))
+        // half of the button hangs out of the circle and has to answer as well
+        PowerMark(vpn, ring, Modifier.align(Alignment.Center).offset(y = size * .5f).clearAndSetSemantics { }.clickable(source, null) { haptics.press(); onTap() })
         Box(
             Modifier.size(size).clip(CircleShape)
                 .semantics { contentDescription = label; stateDescription = status }

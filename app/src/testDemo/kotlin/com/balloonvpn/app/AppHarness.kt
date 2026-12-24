@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -103,7 +104,8 @@ class Stage(private val rule: AppRule, private val demo: Demo, private val folde
                 BalloonTheme(dark, Accent.BLUE, language == AppLanguage.PERSIAN, animations = false) {
                     val overlay = remember { Overlay() }
                     val backdrop = remember { Backdrop() }
-                    CompositionLocalProvider(LocalOverlay provides overlay, LocalBuddyStyle provides demo.wardrobe.look.value.style()) {
+                    val look by demo.wardrobe.look.collectAsState()
+                    CompositionLocalProvider(LocalOverlay provides overlay, LocalBuddyStyle provides look.style()) {
                         ConnectGate(demo.engine, demo.controls) {
                             Box(Modifier.fillMaxSize().background(Balloon.colors.background)) {
                                 Box(Modifier.fillMaxSize().behindGlass(backdrop)) { key(shown.first) { shown.second() } }

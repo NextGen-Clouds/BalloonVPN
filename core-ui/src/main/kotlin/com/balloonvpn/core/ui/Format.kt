@@ -21,7 +21,7 @@ import java.util.TimeZone
 class Format(val resources: Resources, val persian: Boolean, private val zone: TimeZone = TimeZone.getDefault()) {
     fun digits(text: String) = if (persian) text.persianDigits() else text
 
-    fun n(value: Long): String = digits(String.format(Locale.ROOT, "%,d", value)).let { if (persian) it.replace(',', '٬') else it }
+    fun n(value: Long): String = digits(grouped(value)).let { if (persian) it.replace(',', '٬') else it }
     fun n(value: Int) = n(value.toLong())
 
     fun decimal(value: Double, places: Int = 1): String {
@@ -80,6 +80,13 @@ class Format(val resources: Resources, val persian: Boolean, private val zone: T
     }
 
     companion object {
+        /** 1250000 becomes 1,250,000. Written here because Android 8 leaves the commas out of "%,d". */
+        fun grouped(value: Long): String {
+            val digits = value.toString().removePrefix("-")
+            val text = digits.reversed().chunked(3).joinToString(",").reversed()
+            return if (value < 0) "-$text" else text
+        }
+
         private val english = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
         private val persianDays = listOf("ی", "د", "س", "چ", "پ", "ج", "ش")
         private val englishDays = listOf("S", "M", "T", "W", "T", "F", "S")

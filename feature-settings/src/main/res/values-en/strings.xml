@@ -121,7 +121,6 @@
     <string name="sessions_everywhere">Sign out everywhere, here too</string>
     <string name="sessions_everywhere_title">Sign out everywhere?</string>
     <string name="sessions_everywhere_text">You\'ll be signed out on every device, this one too, and need to sign in again.</string>
-    <string name="sessions_need">Sign in to see your sessions</string>
     <string name="pin_new">Choose a 4-digit PIN</string>
     <string name="pin_again">Enter it again</string>
     <string name="pin_mismatch">The PINs didn\'t match. Start again.</string>

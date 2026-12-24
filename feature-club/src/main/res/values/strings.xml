@@ -5,7 +5,6 @@
     <string name="club_sign_in">باشگاه منتظرته</string>
     <string name="club_sign_in_text">وارد حسابت شو تا سکه جمع کنی و جایزه بگیری.</string>
     <string name="club_sign_in_go">ورود به حساب</string>
-    <string name="club_level">سطح تو</string>
     <string name="level_rookie">تازه‌کار</string>
     <string name="level_explorer">کاوشگر</string>
     <string name="level_pilot">خلبان</string>
@@ -56,7 +55,6 @@
     <string name="wearing">تنشه</string>
     <string name="take_off">درآوردن</string>
     <string name="buy_for">خرید با %s سکه</string>
-    <string name="none">هیچ‌کدوم</string>
     <string name="worn_message">ظاهر جدید ذخیره شد</string>
     <string name="bought_message">مال تو شد!</string>
     <string name="rarity_common">معمولی</string>
@@ -67,8 +65,6 @@
     <string name="locked_vip">مخصوص کاربرهای VIP</string>
     <string name="locked_season">الان فصلش نیست</string>
     <string name="owned">داری</string>
-    <string name="preview">پیش‌نمایش</string>
-    <string name="wardrobe_sign_in">برای خرید و ذخیره‌ی لباس وارد حسابت شو</string>
     <string name="ref_title">دوستاتو بیار بالون</string>
     <string name="ref_text">با هر دعوت موفق هر دوتون جایزه بگیرید</string>
     <string name="ref_code">کد دعوت تو</string>

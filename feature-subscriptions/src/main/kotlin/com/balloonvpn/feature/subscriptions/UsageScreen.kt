@@ -56,6 +56,7 @@ import com.balloonvpn.core.ui.LocalBuddyStyle
 import com.balloonvpn.core.ui.LocalNavigator
 import com.balloonvpn.core.ui.RetryPanel
 import com.balloonvpn.core.ui.fmt
+import com.balloonvpn.core.ui.rememberNow
 import com.balloonvpn.core.ui.here
 import com.balloonvpn.core.ui.words
 import kotlin.math.roundToInt
@@ -89,14 +90,14 @@ fun UsageScreen(id: String, model: UsageViewModel = hiltViewModel()) {
         when (val report = state.report) {
             Load.Loading -> SkeletonList(2, 180.dp)
             is Load.Failed -> RetryPanel(stringResource(report.reason.words), { model.load(id) })
-            is Load.Ready -> Report(report.value)
+            is Load.Ready -> Report(report.value, daysLeft = sub.daysLeft(rememberNow()))
         }
         DemoTag()
     }
 }
 
 @Composable
-private fun Report(r: UsageReport) {
+private fun Report(r: UsageReport, daysLeft: Int) {
     val f = fmt
     val c = Balloon.colors
     if (r.points.all { it.total.value == 0L }) return StatePanel(BuddyMood.SLEEPY, stringResource(R.string.usage_none), stringResource(R.string.usage_none_text), style = LocalBuddyStyle.current)
@@ -126,7 +127,13 @@ private fun Report(r: UsageReport) {
             }
         }
     }
-    Note(r.daysUntilEmpty?.let { stringResource(R.string.usage_forecast, f.plural(Ui.plurals.days, it)) } ?: stringResource(R.string.usage_no_forecast), icon = BalloonIcons.Clock)
+    val empty = r.daysUntilEmpty
+    val forecast = when {
+        empty == null -> stringResource(R.string.usage_no_forecast)
+        empty >= daysLeft -> stringResource(R.string.usage_enough)
+        else -> stringResource(R.string.usage_forecast, f.plural(Ui.plurals.days, empty))
+    }
+    Note(forecast, icon = BalloonIcons.Clock)
     val days = r.points.count { it.total.value > 0 }.coerceAtLeast(1)
     LineGroup {
         Line(stringResource(R.string.usage_down), icon = BalloonIcons.ArrowDown, value = f.size(r.down)); Hairline()

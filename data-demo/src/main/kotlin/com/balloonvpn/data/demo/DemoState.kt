@@ -1,10 +1,13 @@
 package com.balloonvpn.data.demo
 
+import com.balloonvpn.core.model.ActivationState
 import com.balloonvpn.core.model.Article
-import com.balloonvpn.core.model.Bytes
 import com.balloonvpn.core.model.BuddyLook
+import com.balloonvpn.core.model.Bytes
 import com.balloonvpn.core.model.CoinEntry
+import com.balloonvpn.core.model.DAY
 import com.balloonvpn.core.model.Device
+import com.balloonvpn.core.model.HOUR
 import com.balloonvpn.core.model.Incident
 import com.balloonvpn.core.model.Level
 import com.balloonvpn.core.model.LocalText
@@ -14,8 +17,12 @@ import com.balloonvpn.core.model.Mission
 import com.balloonvpn.core.model.Notice
 import com.balloonvpn.core.model.NoticeKind
 import com.balloonvpn.core.model.Order
+import com.balloonvpn.core.model.OrderPurpose
+import com.balloonvpn.core.model.PaymentMethod
+import com.balloonvpn.core.model.PaymentState
 import com.balloonvpn.core.model.Plan
 import com.balloonvpn.core.model.Profile
+import com.balloonvpn.core.model.Quote
 import com.balloonvpn.core.model.ReferralEntry
 import com.balloonvpn.core.model.Reward
 import com.balloonvpn.core.model.Server
@@ -26,20 +33,19 @@ import com.balloonvpn.core.model.StatusComponent
 import com.balloonvpn.core.model.Subscription
 import com.balloonvpn.core.model.SubscriptionState
 import com.balloonvpn.core.model.Ticket
-import com.balloonvpn.core.model.Tier
 import com.balloonvpn.core.model.TicketState
 import com.balloonvpn.core.model.TicketTopic
+import com.balloonvpn.core.model.Tier
 import com.balloonvpn.core.model.Toman
 import com.balloonvpn.core.model.TransactionType
 import com.balloonvpn.core.model.WalletTransaction
 import com.balloonvpn.core.model.WardrobeItem
-import com.balloonvpn.core.model.DAY
-import com.balloonvpn.core.model.HOUR
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.boolean
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.double
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonArray
@@ -172,6 +178,19 @@ class DemoContent(private val read: (String) -> String) {
             loginSessions = account["sessions"].jsonArray.mapIndexed { i, s ->
                 val r = s.jsonArray
                 LoginSession("s$i", r[0].text, r[1].local, now - r[2].jsonPrimitive.long * HOUR, r[3].jsonPrimitive.boolean)
+            },
+            orders = account["orders"].jsonArray.mapIndexed { i, o ->
+                val r = o.jsonArray
+                val plan = catalog.plans.first { it.id == r[0].text }
+                val method = PaymentMethod.valueOf(r[1].text)
+                val at = now - r[2].jsonPrimitive.long * HOUR
+                val byWallet = if (method == PaymentMethod.WALLET) plan.price else Toman(0)
+                val quote = Quote(
+                    OrderPurpose.NewService(plan.id), plan.traffic, plan.months, plan.tier, plan.originalPrice ?: plan.price, Toman((plan.originalPrice ?: plan.price).amount - plan.price.amount),
+                    walletUsed = byWallet, payable = Toman(plan.price.amount - byWallet.amount), coinsEarned = plan.coins,
+                )
+                val payment = PaymentState.valueOf(r[3].text)
+                Order("ORD-${2481 - i * 137}", quote, method, payment, if (payment == PaymentState.SUCCESSFUL) ActivationState.ACTIVE else ActivationState.WAITING, at, at + 40_000, r[4].jsonPrimitive.contentOrNull)
             },
             balance = Toman(account["wallet"]["balance"].jsonPrimitive.long),
             transactions = account["wallet"]["transactions"].jsonArray.mapIndexed { i, t ->

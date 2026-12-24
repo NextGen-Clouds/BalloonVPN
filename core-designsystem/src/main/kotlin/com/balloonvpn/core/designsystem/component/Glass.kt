@@ -46,13 +46,13 @@ fun Modifier.behindGlass(backdrop: Backdrop): Modifier {
         }
 }
 
-/** Frosted glass over [backdrop]. Before Android 12 there is no blur, so the glass is less see-through. */
+/** Frosted glass over [backdrop]. Before Android 12 there is no blur, so the glass is solid. */
 @Composable
 fun Modifier.glass(backdrop: Backdrop?, shape: Shape, blur: Dp = 26.dp): Modifier {
     val colors = Balloon.colors
     val edge = Brush.verticalGradient(listOf(colors.sheen, colors.border))
     val blurs = backdrop != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    val tint = colors.elevated.copy(alpha = if (blurs) (if (colors.dark) .62f else .70f) else .96f)
+    val tint = colors.elevated.copy(alpha = if (blurs) (if (colors.dark) .62f else .70f) else 1f)
     if (!blurs) return clip(shape).drawWithContent { drawRect(tint); drawContent() }.border(1.dp, edge, shape)
     val blurred = rememberGraphicsLayer()
     val radius = with(LocalDensity.current) { blur.toPx() }

@@ -11,7 +11,6 @@
     <string name="badge_popular">محبوب‌ترین</string>
     <string name="badge_value">اقتصادی‌ترین</string>
     <string name="badge_offer">تخفیف ویژه</string>
-    <string name="plan_name">%1$s، %2$s</string>
     <string name="plan_per_gb">هر گیگ %s</string>
     <string name="plan_discount">%s تخفیف</string>
     <string name="plan_buy">انتخاب و خرید</string>
@@ -51,7 +50,6 @@
     <string name="checkout_total">مبلغ نهایی</string>
     <string name="checkout_pay">پرداخت %s</string>
     <string name="checkout_pay_wallet">تأیید و پرداخت از کیف پول</string>
-    <string name="checkout_sign_in">برای خرید وارد حسابت شو</string>
     <string name="checkout_sign_in_text">سفارش و سرویس به حسابت وصل میشه تا همیشه بتونی بازیابیش کنی.</string>
     <string name="checkout_sign_in_go">ورود یا ساخت حساب</string>
     <string name="checkout_safe">پرداخت و فعال‌سازی فقط با تأیید سرور بالون انجام میشه</string>
@@ -107,5 +105,4 @@
     <string name="orders_empty">هنوز خریدی نداری</string>
     <string name="orders_empty_text">سفارش‌هات و وضعیتشون اینجا می‌مونه</string>
     <string name="orders_see_plans">مشاهده پلن‌ها</string>
-    <string name="order_coins">سکه‌ی این خرید: %s</string>
 </resources>

@@ -70,13 +70,13 @@
     <string name="usage_period">دوره</string>
     <string name="usage_down">دانلود</string>
     <string name="usage_up">آپلود</string>
-    <string name="usage_total">مجموع</string>
     <string name="usage_time">زمان اتصال</string>
     <string name="usage_average">میانگین روزانه</string>
     <string name="usage_peak">بیشترین روز</string>
     <string name="usage_speed">سرعت متوسط</string>
     <string name="usage_server">پراستفاده‌ترین سرور</string>
     <string name="usage_forecast">با این سرعت مصرف احتمالاً تا %s دیگه حجمت تموم میشه</string>
+    <string name="usage_enough">با این سرعت مصرف، حجمت تا پایان دوره کافیه</string>
     <string name="usage_no_forecast">برای تخمین زمان اتمام حجم هنوز سابقه‌ی کافی نداریم</string>
     <string name="usage_official">آمار رسمی سرور. مانده‌ی سرویست بر همین اساسه.</string>
     <string name="usage_device">مصرف همین گوشی</string>

@@ -2,7 +2,6 @@
 <resources>
     <string name="home_hello">Hi %s</string>
     <string name="home_hello_guest">Hello</string>
-    <string name="home_guest">Guest</string>
     <string name="home_notices">Notifications</string>
     <string name="home_notices_unread">Notifications, %s unread</string>
     <string name="home_coins">%s Balloon Coins</string>

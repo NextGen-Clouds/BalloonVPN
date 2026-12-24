@@ -69,7 +69,7 @@ val SubscriptionState.words: Int
         SubscriptionState.LIMITED -> R.string.state_limited
         SubscriptionState.DISABLED -> R.string.state_disabled
         SubscriptionState.PENDING_ACTIVATION -> R.string.state_pending
-        SubscriptionState.TRAFFIC_FINISHED -> R.string.state_empty
+        SubscriptionState.TRAFFIC_FINISHED -> R.string.state_no_traffic
     }
 
 val SubscriptionState.color: Color

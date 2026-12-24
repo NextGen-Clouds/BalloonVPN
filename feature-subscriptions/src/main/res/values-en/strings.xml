@@ -70,13 +70,13 @@
     <string name="usage_period">Period</string>
     <string name="usage_down">Download</string>
     <string name="usage_up">Upload</string>
-    <string name="usage_total">Total</string>
     <string name="usage_time">Time connected</string>
     <string name="usage_average">Daily average</string>
     <string name="usage_peak">Busiest day</string>
     <string name="usage_speed">Average speed</string>
     <string name="usage_server">Most used server</string>
     <string name="usage_forecast">At this rate your traffic will probably run out in %s</string>
+    <string name="usage_enough">At this rate your traffic lasts until the plan ends</string>
     <string name="usage_no_forecast">There isn\'t enough history yet to estimate when your traffic runs out</string>
     <string name="usage_official">Counted by the server. This is what your balance is based on.</string>
     <string name="usage_device">This phone only</string>

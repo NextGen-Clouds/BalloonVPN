@@ -5,6 +5,7 @@
     <application
         android:name=".BalloonApp"
         android:allowBackup="false"
+        android:fullBackupContent="false"
         android:dataExtractionRules="@xml/no_backup"
         android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher"

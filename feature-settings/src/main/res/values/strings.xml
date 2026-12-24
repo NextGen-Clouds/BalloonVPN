@@ -121,7 +121,6 @@
     <string name="sessions_everywhere">خروج از همه‌جا، حتی اینجا</string>
     <string name="sessions_everywhere_title">از همه‌جا خارج میشی؟</string>
     <string name="sessions_everywhere_text">از همه‌ی دستگاه‌ها و همین گوشی خارج میشی و باید دوباره وارد بشی.</string>
-    <string name="sessions_need">برای دیدن نشست‌ها وارد حسابت شو</string>
     <string name="pin_new">یه رمز ۴ رقمی انتخاب کن</string>
     <string name="pin_again">دوباره واردش کن</string>
     <string name="pin_mismatch">دو رمز یکی نبودن. از اول امتحان کن.</string>

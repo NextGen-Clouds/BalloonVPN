@@ -5,35 +5,24 @@
     <string name="cancel">انصراف</string>
     <string name="retry">تلاش مجدد</string>
     <string name="save">ذخیره</string>
-    <string name="done">تمام</string>
-    <string name="next">ادامه</string>
     <string name="copy">کپی</string>
-    <string name="copied">کپی شد</string>
-    <string name="share">اشتراک‌گذاری</string>
     <string name="search">جست‌وجو</string>
     <string name="clear">پاک کردن</string>
     <string name="all">همه</string>
-    <string name="yes">بله</string>
     <string name="unknown_value">—</string>
     <string name="demo_tag">نسخه‌ی نمایشی</string>
     <string name="demo_simulated">شبیه‌سازی‌شده</string>
-    <string name="demo_line">این یک نسخه‌ی نمایشی است. اتصال، پرداخت و ورود واقعی نیستند.</string>
     <string name="unit_gb">گیگابایت</string>
-    <string name="unit_mb">مگابایت</string>
-    <string name="unit_gb_short">گیگ</string>
     <string name="unit_toman">تومان</string>
     <string name="price">%s تومان</string>
     <string name="gb">%s گیگابایت</string>
     <string name="mb">%s مگابایت</string>
-    <string name="ms">%s ms</string>
-    <string name="free">رایگان</string>
     <plurals name="days"><item quantity="one">%s روز</item><item quantity="other">%s روز</item></plurals>
     <plurals name="days_left"><item quantity="one">%s روز باقی‌مانده</item><item quantity="other">%s روز باقی‌مانده</item></plurals>
     <plurals name="months"><item quantity="one">%s ماهه</item><item quantity="other">%s ماهه</item></plurals>
     <plurals name="devices"><item quantity="one">%s دستگاه</item><item quantity="other">%s دستگاه</item></plurals>
     <plurals name="servers"><item quantity="one">%s سرور</item><item quantity="other">%s سرور</item></plurals>
     <plurals name="coins"><item quantity="one">%s سکه</item><item quantity="other">%s سکه</item></plurals>
-    <plurals name="hours_minutes"><item quantity="one">%s ساعت</item><item quantity="other">%s ساعت</item></plurals>
     <string name="now">همین الان</string>
     <plurals name="minutes_ago"><item quantity="one">%s دقیقه پیش</item><item quantity="other">%s دقیقه پیش</item></plurals>
     <plurals name="hours_ago"><item quantity="one">%s ساعت پیش</item><item quantity="other">%s ساعت پیش</item></plurals>
@@ -45,7 +34,7 @@
     <string name="tier_vip">VIP</string>
     <string name="tier_economic">اقتصادی</string>
     <string name="tier_dedicated">اختصاصی</string>
-    <string name="sub_vip">اشتراک VIP</string>
+    <string name="sub_vip">اشتراک VIP\u200F</string>
     <string name="sub_economic">اشتراک اقتصادی</string>
     <string name="sub_dedicated">اشتراک اختصاصی</string>
     <string name="state_active">فعال</string>
@@ -53,7 +42,7 @@
     <string name="state_limited">محدود</string>
     <string name="state_disabled">غیرفعال</string>
     <string name="state_pending">در انتظار فعال‌سازی</string>
-    <string name="state_empty">پایان حجم</string>
+    <string name="state_no_traffic">پایان حجم</string>
     <string name="sub_left_of">%1$s باقی‌مانده از %2$s</string>
     <string name="sub_renew">تمدید سرویس</string>
     <string name="sub_active_badge">سرویس فعال</string>

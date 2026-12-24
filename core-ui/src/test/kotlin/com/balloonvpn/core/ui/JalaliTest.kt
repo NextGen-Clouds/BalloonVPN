@@ -37,6 +37,9 @@ class JalaliTest {
     fun `only digits change`() = assertEquals("a۱۲,۰b", "a12,0b".persianDigits())
 
     @Test
+    fun `thousands are grouped`() = assertEquals(listOf("0", "999", "1,000", "185,000", "1,250,000", "-475,000"), listOf(0L, 999, 1_000, 185_000, 1_250_000, -475_000).map(Format::grouped))
+
+    @Test
     fun `the clock keeps counting after a day`() {
         assertEquals("01:24:36", Format.clock(5_076_000))
         assertEquals("30:00:01", Format.clock(108_001_000))

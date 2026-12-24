@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -105,7 +107,7 @@ fun WalletScreen(model: WalletViewModel = hiltViewModel()) {
     val f = fmt
     val c = Balloon.colors
     var ask by rememberSaveable { mutableStateOf<Ask?>(null) }
-    var side by rememberSaveable { mutableStateOf(0) }
+    var side by rememberSaveable { mutableIntStateOf(0) }
     var open by remember { mutableStateOf<WalletTransaction?>(null) }
     Listen(model) { ask = null; haptics.success(); overlay.show(f.resources.getString(R.string.gift_done, f.price(it)), ToastKind.COIN) }
     Page(stringResource(R.string.wallet_title), nav::back, stringResource(Ui.string.back)) {
@@ -174,7 +176,7 @@ private const val MOST = 50_000_000L
 @Composable
 private fun TopUp(onContinue: (Long) -> Unit) {
     val f = fmt
-    var amount by rememberSaveable { mutableStateOf(200_000L) }
+    var amount by rememberSaveable { mutableLongStateOf(200_000L) }
     var typed by rememberSaveable { mutableStateOf("") }
     listOf(listOf(50_000L, 100_000L), listOf(200_000L, 500_000L)).forEach { row ->
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { row.forEach { Choice(f.price(Toman(it)), typed.isEmpty() && amount == it, { amount = it; typed = "" }, Modifier.weight(1f)) } }

@@ -5,35 +5,24 @@
     <string name="cancel">Cancel</string>
     <string name="retry">Try again</string>
     <string name="save">Save</string>
-    <string name="done">Done</string>
-    <string name="next">Continue</string>
     <string name="copy">Copy</string>
-    <string name="copied">Copied</string>
-    <string name="share">Share</string>
     <string name="search">Search</string>
     <string name="clear">Clear</string>
     <string name="all">All</string>
-    <string name="yes">Yes</string>
     <string name="unknown_value">—</string>
     <string name="demo_tag">Demo</string>
     <string name="demo_simulated">Simulated</string>
-    <string name="demo_line">This is a demo. The connection, payments and sign-in are not real.</string>
     <string name="unit_gb">GB</string>
-    <string name="unit_mb">MB</string>
-    <string name="unit_gb_short">GB</string>
     <string name="unit_toman">Toman</string>
     <string name="price">%s Toman</string>
     <string name="gb">%s GB</string>
     <string name="mb">%s MB</string>
-    <string name="ms">%s ms</string>
-    <string name="free">Free</string>
     <plurals name="days"><item quantity="one">%s day</item><item quantity="other">%s days</item></plurals>
     <plurals name="days_left"><item quantity="one">%s day left</item><item quantity="other">%s days left</item></plurals>
     <plurals name="months"><item quantity="one">%s month</item><item quantity="other">%s months</item></plurals>
     <plurals name="devices"><item quantity="one">%s device</item><item quantity="other">%s devices</item></plurals>
     <plurals name="servers"><item quantity="one">%s server</item><item quantity="other">%s servers</item></plurals>
     <plurals name="coins"><item quantity="one">%s coin</item><item quantity="other">%s coins</item></plurals>
-    <plurals name="hours_minutes"><item quantity="one">%s hour</item><item quantity="other">%s hours</item></plurals>
     <string name="now">Just now</string>
     <plurals name="minutes_ago"><item quantity="one">%s minute ago</item><item quantity="other">%s minutes ago</item></plurals>
     <plurals name="hours_ago"><item quantity="one">%s hour ago</item><item quantity="other">%s hours ago</item></plurals>
@@ -53,7 +42,7 @@
     <string name="state_limited">Limited</string>
     <string name="state_disabled">Disabled</string>
     <string name="state_pending">Waiting for activation</string>
-    <string name="state_empty">Out of traffic</string>
+    <string name="state_no_traffic">Out of traffic</string>
     <string name="sub_left_of">%1$s left of %2$s</string>
     <string name="sub_renew">Renew</string>
     <string name="sub_active_badge">In use</string>

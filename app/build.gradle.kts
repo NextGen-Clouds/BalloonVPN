@@ -92,6 +92,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     testImplementation(libs.hilt.testing)
+    testImplementation(libs.androidx.glance.appwidget)
     testImplementation(libs.kotlinx.coroutines.test)
     kspTest(libs.hilt.compiler)
 }

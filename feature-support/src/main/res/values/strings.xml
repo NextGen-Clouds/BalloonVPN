@@ -74,7 +74,6 @@
     <string name="check_profile">اطلاعات اشتراک</string>
     <string name="check_advice">راهکار</string>
     <string name="result_waiting">در نوبت</string>
-    <string name="result_running">در حال بررسی</string>
     <string name="result_good">سالم</string>
     <string name="result_warning">نیاز به توجه</string>
     <string name="result_bad">مشکل داره</string>

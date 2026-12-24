@@ -3,6 +3,7 @@ package com.balloonvpn.feature.auth
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -11,11 +12,14 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
@@ -32,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
@@ -61,6 +66,7 @@ import com.balloonvpn.core.designsystem.component.Panel
 import com.balloonvpn.core.designsystem.component.Spinner
 import com.balloonvpn.core.designsystem.component.ToastKind
 import com.balloonvpn.core.designsystem.component.Wordmark
+import com.balloonvpn.core.designsystem.component.rememberTyped
 import com.balloonvpn.core.designsystem.component.sky
 import com.balloonvpn.core.designsystem.component.tap
 import com.balloonvpn.core.designsystem.icon.BalloonIcons
@@ -115,6 +121,7 @@ fun LoginScreen(restore: Boolean, onSignedIn: () -> Unit, model: LoginViewModel 
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LoginContent(
     state: LoginState, busy: String?, trial: Boolean, onType: (String) -> Unit, onEmail: (Boolean) -> Unit, onSend: (Boolean) -> Unit, onChange: () -> Unit,
@@ -123,15 +130,18 @@ private fun LoginContent(
     val nav = LocalNavigator.current
     val inCode = state.step == LoginStep.CODE
     BackHandler(inCode, onChange)
+    // on a short phone the keyboard leaves little room: Buddy makes himself small, so the button stays in sight
+    val tight = WindowInsets.isImeVisible && LocalWindowInfo.current.containerDpSize.height < 720.dp
+    val buddy by animateDpAsState(if (tight) 104.dp else 210.dp, Balloon.motion.card(), label = "buddy")
     Column(Modifier.fillMaxSize().sky(strength = 1.3f).systemBarsPadding().imePadding().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = Dimens.maxWidth).fillMaxWidth().padding(horizontal = Dimens.margin), horizontalAlignment = Alignment.CenterHorizontally) {
-            Wordmark(Modifier.padding(top = 18.dp), size = 22.sp, mark = true)
+            AnimatedVisibility(!tight) { Wordmark(Modifier.padding(top = 18.dp), size = 22.sp, mark = true) }
             // he looks over the edge of the card
             Box(Modifier.fillMaxWidth().padding(top = 4.dp), contentAlignment = Alignment.TopCenter) {
                 Buddy(
-                    if (state.problem != null) BuddyMood.WORRIED else if (inCode) BuddyMood.SEARCHING else BuddyMood.WAITING, Modifier.size(210.dp), LocalBuddyStyle.current, shadow = false,
+                    if (state.problem != null) BuddyMood.WORRIED else if (inCode) BuddyMood.SEARCHING else BuddyMood.WAITING, Modifier.size(buddy), LocalBuddyStyle.current, shadow = false,
                 )
-                Panel(Modifier.fillMaxWidth().padding(top = 136.dp), padding = PaddingValues(20.dp), spacing = 14.dp) {
+                Panel(Modifier.fillMaxWidth().padding(top = buddy * .648f), padding = PaddingValues(20.dp), spacing = 14.dp) {
                     AnimatedContent(
                         state.step, label = "step",
                         transitionSpec = { val way = if (targetState == LoginStep.CODE) -1 else 1; (slideInHorizontally { -way * it / 4 } + fadeIn()) togetherWith (slideOutHorizontally { way * it / 4 } + fadeOut()) },
@@ -183,8 +193,9 @@ private fun Start(state: LoginState, busy: String?, onType: (String) -> Unit, on
             Text(stringResource(R.string.login_title), Modifier.semantics { heading() }, style = Balloon.type.title, textAlign = TextAlign.Center)
             Text(stringResource(R.string.login_text), Modifier.padding(top = 4.dp), style = Balloon.type.secondary, color = Balloon.colors.text2, textAlign = TextAlign.Center)
         }
+        val (address, type) = rememberTyped(state.address, onType)
         Field(
-            state.address, onType, stringResource(if (state.byEmail) R.string.login_email else R.string.login_phone), hint = if (state.byEmail) "name@example.com" else stringResource(R.string.login_phone_hint),
+            address, type, stringResource(if (state.byEmail) R.string.login_email else R.string.login_phone), hint = if (state.byEmail) "name@example.com" else stringResource(R.string.login_phone_hint),
             icon = if (state.byEmail) BalloonIcons.Mail else BalloonIcons.Phone, error = state.problem?.let { stringResource(it.words) }, technical = true,
             keyboard = if (state.byEmail) KeyboardType.Email else KeyboardType.Phone, onIme = { onSend(false) },
         )
@@ -199,7 +210,8 @@ private fun Code(state: LoginState, busy: String?, onCode: (String) -> Unit, onC
         Text(stringResource(R.string.code_title), Modifier.semantics { heading() }, style = Balloon.type.title, textAlign = TextAlign.Center)
         // the address is written left to right inside a Persian sentence
         Text(stringResource(R.string.code_text, "\u2066${state.address}\u2069"), style = Balloon.type.secondary, color = Balloon.colors.text2, textAlign = TextAlign.Center)
-        CodeField(state.code, onCode, stringResource(R.string.code_label), wrong = state.problem != null)
+        val (code, type) = rememberTyped(state.code, onCode)
+        CodeField(code, type, stringResource(R.string.code_label), wrong = state.problem != null)
         if (state.problem != null) Text(stringResource(state.problem.words), style = Balloon.type.secondary, color = Balloon.colors.error)
         if (LocalDemo.current.enabled) Note(stringResource(R.string.demo_code), color = Balloon.colors.gold)
         BalloonButton(stringResource(R.string.code_check), onConfirm, Modifier.fillMaxWidth(), enabled = state.code.length == 5, loading = busy == "confirm")

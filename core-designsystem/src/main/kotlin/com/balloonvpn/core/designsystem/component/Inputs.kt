@@ -37,7 +37,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -57,6 +60,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.balloonvpn.core.designsystem.icon.BalloonIcons
@@ -71,6 +75,23 @@ fun String.latinDigits(): String = map { c ->
         else -> c
     }
 }.joinToString("")
+
+/**
+ * Text that a view model keeps. It goes there and comes back a frame later, and on a slow phone the
+ * next letter is typed before that. So the field shows what was typed at once, an echo changes
+ * nothing, and only a text that nobody typed here replaces it.
+ */
+@Composable
+fun rememberTyped(value: String, onChange: (String) -> Unit): Pair<String, (String) -> Unit> {
+    var text by rememberSaveable { mutableStateOf(value) }
+    val sent = remember { ArrayDeque<String>() }
+    LaunchedEffect(value) {
+        val echo = sent.indexOf(value)
+        if (echo >= 0) repeat(echo + 1) { sent.removeFirst() }
+        else if (value != text) { sent.clear(); text = value }
+    }
+    return text to { typed -> sent.addLast(typed); text = typed; onChange(typed) }
+}
 
 /** [technical] is for phone numbers, codes and links: they read from left to right in both languages. */
 @Composable
@@ -106,7 +127,7 @@ fun Field(
             val style = if (technical) Balloon.type.tech.copy(fontSize = Balloon.type.body.fontSize) else Balloon.type.body
             CompositionLocalProvider(LocalLayoutDirection provides direction) {
                 Box(Modifier.weight(1f).padding(vertical = if (lines > 1) 10.dp else 0.dp), contentAlignment = if (lines > 1) Alignment.TopStart else Alignment.CenterStart) {
-                    if (value.isEmpty() && hint.isNotEmpty()) Text(hint, style = style, color = c.text3, maxLines = lines, overflow = TextOverflow.Ellipsis)
+                    if (value.isEmpty() && hint.isNotEmpty()) Text(hint, style = if (technical && hint.any { it.code > 0x7F }) Balloon.type.body else style, color = c.text3, maxLines = lines, overflow = TextOverflow.Ellipsis)
                     BasicTextField(
                         value, { onChange(if (technical) it.latinDigits() else it) },
                         Modifier.fillMaxWidth().semantics {
@@ -169,7 +190,7 @@ fun <T> Segments(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> U
         val each = maxWidth / options.size
         val index = options.indexOfFirst { it.first == selected }.coerceAtLeast(0)
         val x by animateDpAsState(each * index, Balloon.motion.card(), label = "marker")
-        Box(Modifier.offset(x).width(each).fillMaxHeight().clip(RoundedCornerShape(14.dp)).background(if (c.dark) c.primary.copy(alpha = .26f) else c.card).border(1.dp, c.primary2.copy(alpha = .35f), RoundedCornerShape(14.dp)))
+        Box(Modifier.offset { IntOffset(x.roundToPx(), 0) }.width(each).fillMaxHeight().clip(RoundedCornerShape(14.dp)).background(if (c.dark) c.primary.copy(alpha = .26f) else c.card).border(1.dp, c.primary2.copy(alpha = .35f), RoundedCornerShape(14.dp)))
         Row(Modifier.fillMaxWidth().fillMaxHeight()) {
             options.forEach { (value, text) ->
                 val on = value == selected

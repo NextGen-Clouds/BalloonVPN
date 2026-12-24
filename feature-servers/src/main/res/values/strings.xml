@@ -20,13 +20,12 @@
     <string name="test_all">تست همه</string>
     <string name="test_stop">توقف تست</string>
     <string name="test_running">در حال تست سرورها، %s</string>
-    <string name="test_last">آخرین تست: %s</string>
+    <string name="test_last">تست: %s</string>
     <string name="servers_refresh">تازه‌سازی فهرست</string>
     <string name="servers_refreshed">فهرست سرورها به‌روز شد</string>
     <string name="servers_offline">آفلاینی. پینگ‌ها مربوط به آخرین تسته.</string>
     <string name="best_ping">بهترین پینگ</string>
     <string name="load">شلوغی %s</string>
-    <string name="load_word">شلوغی</string>
     <string name="expand">باز کردن سرورهای %s</string>
     <string name="collapse">بستن سرورهای %s</string>
     <string name="favorite_add">افزودن به علاقه‌مندی‌ها</string>
@@ -45,7 +44,6 @@
     <string name="details_speed">سرعت تقریبی</string>
     <string name="details_success">اتصال موفق</string>
     <string name="details_load">شلوغی سرور</string>
-    <string name="details_type">نوع سرویس</string>
     <string name="details_checked">آخرین بررسی</string>
     <string name="details_quality">کیفیت</string>
     <string name="details_status">دسترسی</string>
@@ -60,5 +58,4 @@
     <string name="map_label">کره‌ی زمین با سرورهای بالون. با انگشت بچرخون یا کشور رو از ردیف پایین انتخاب کن.</string>
     <string name="map_route">مسیر تقریبی از ایران تا %s</string>
     <string name="map_hint">بچرخون، بزرگ کن و روی یه نقطه بزن</string>
-    <string name="map_gps">نقشه از موقعیت مکانی گوشی استفاده نمی‌کنه</string>
 </resources>
