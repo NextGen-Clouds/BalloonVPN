@@ -42,6 +42,8 @@ first start → introduction → sign in with `09120000000` → connect → allo
 
 On Android 16: first start → sign in → connect → Android's own question about notifications → the live notification → another tab and the back button. The frosted glass, which needs Android 12 or newer, was drawn. The crash log stayed empty.
 
+Version 0.1.1 was then installed over 0.1.0 on Android 16: the account was still there. The introduction, sign-in and the globe were looked at again on a fresh start. It was not opened again on Android 8.0.
+
 This found eight problems that the automatic checks had missed. All are fixed:
 
 | Problem | Fix |
@@ -53,7 +55,7 @@ This found eight problems that the automatic checks had missed. All are fixed:
 | The keyboard covered the sign-in button on a short phone | Buddy makes himself small while typing |
 | The introduction's title lay over the globe on a short phone | The globe takes the height into account |
 | In Persian, a piece of the introduction's next page showed at the edge | Pictures move in the reading direction |
-| Faint stray lines around the globe on Android 16 | The glow is drawn as a square that fades out |
+| Faint stray lines around the globe on Android 16 | The gradient reaches beyond the circle it fills |
 
 ## Not tested
 
