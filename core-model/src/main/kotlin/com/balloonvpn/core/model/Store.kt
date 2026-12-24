@@ -61,7 +61,10 @@ data class Quote(
     val walletUsed: Toman = Toman(0),
     val payable: Toman,
     val coinsEarned: Int,
-)
+) {
+    /** What the order costs, wallet included. [payable] is only the part left for the bank. */
+    val total: Toman get() = walletUsed + payable
+}
 
 data class CheckoutOptions(
     val coupon: String? = null,

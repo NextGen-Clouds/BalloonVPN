@@ -15,7 +15,10 @@ import com.balloonvpn.core.model.CheckoutOptions
 import com.balloonvpn.core.model.NoticeKind
 import com.balloonvpn.core.model.Order
 import com.balloonvpn.core.model.OrderPurpose
+import com.balloonvpn.core.model.PaymentMethod
 import com.balloonvpn.core.model.PaymentState
+import com.balloonvpn.core.model.Toman
+import java.io.File
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.TestScope
@@ -28,7 +31,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 /** The demo keeps the rules a real backend and a real tunnel must keep too. Time is simulated. */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -220,6 +222,13 @@ class DemoTest {
     fun `text that is not a link is refused`() = world(signedIn = false) { w ->
         assertTrue(w.session.openSubscriptionLink("salam") is Outcome.Fail)
         assertNull(w.state.session)
+    }
+
+    @Test
+    fun `an order paid from the wallet still shows its price`() = world { w ->
+        val order = w.state.orders.first { it.method == PaymentMethod.WALLET }
+        assertEquals(Toman(0), order.quote.payable)
+        assertTrue("the wallet shows the same amount", w.state.transactions.any { it.amount.amount == -order.quote.total.amount })
     }
 
     @Test

@@ -198,7 +198,7 @@ private fun Steps(order: Order, topUp: Boolean) {
     LineGroup {
         Line(stringResource(R.string.order_id), trailing = { Text(order.id, style = Balloon.type.tech) })
         Hairline()
-        Line(stringResource(R.string.gateway_amount), value = f.price(order.quote.payable))
+        Line(stringResource(R.string.gateway_amount), value = f.price(order.quote.total))
         Hairline()
         Line(stringResource(R.string.step_payment), icon = order.method.icon, detail = stringResource(order.method.words), trailing = { Pill(stringResource(if (order.outcomeUnknown) Ui.string.reach_unknown else order.payment.words), order.payment.color) })
         if (!topUp) {
@@ -235,12 +235,12 @@ fun OrdersScreen(model: StoreViewModel = hiltViewModel()) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         IconBubble(if (o.quote.purpose is OrderPurpose.WalletTopUp) BalloonIcons.Wallet else BalloonIcons.Receipt, o.payment.color, 42.dp)
                         Column(Modifier.weight(1f)) {
-                            Text(listOfNotNull(stringResource(o.quote.purpose.words), o.quote.traffic?.let { f.size(it) }).joinToString(" · "), style = Balloon.type.body.copy(fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(listOfNotNull(stringResource(o.quote.purpose.words), o.quote.traffic?.let { f.size(it) }).joinToString(" · "), style = Balloon.type.body.copy(fontWeight = FontWeight.SemiBold), maxLines = 2, overflow = TextOverflow.Ellipsis)
                             Text(f.dateTime(o.createdAt), style = Balloon.type.caption, color = Balloon.colors.text2)
                             Text(o.id, style = Balloon.type.tech.copy(fontSize = 12.sp), color = Balloon.colors.text3)
                         }
                         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(f.price(o.quote.payable), style = Balloon.type.secondary.copy(fontWeight = FontWeight.Bold))
+                            Text(f.price(o.quote.total), style = Balloon.type.secondary.copy(fontWeight = FontWeight.Bold))
                             Pill(stringResource(o.payment.words), o.payment.color)
                         }
                     }

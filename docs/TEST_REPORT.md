@@ -6,18 +6,19 @@ Everything below was run in a Linux container on the source of this version.
 
 | Check | Result |
 |---|---|
-| Unit tests: 34 rules for the connection, orders, account, server ranking, retry, calendar and search | @UNIT@ |
-| Flow tests: 6 journeys in the real app window | @FLOW@ |
-| Widgets and the connection notification: 2 tests | @OUT@ |
-| A picture of every screen: Persian and English, dark and light, 393 dp and 320 dp wide | @SHOTS@ |
-| Balloon Buddy: every mood and outfit is drawn | @BUDDY@ |
-| Android Lint | @LINT@ |
-| Release build with R8, signature and 16 KB alignment | @REL@ |
+| Unit tests for the connection, orders, account, server ranking, retry, calendar, numbers, addresses and fast typing | 38 of 38 passed |
+| Flow tests: journeys in the real app window | 7 of 7 passed |
+| Widgets and the connection notification: 2 tests | 2 of 2 passed |
+| A picture of every screen: Persian and English, dark and light, 393 dp and 320 dp wide | 13 of 13 runs passed, 128 pictures drawn |
+| Balloon Buddy: every mood and outfit is drawn | 3 of 3 passed |
+| Android Lint | 0 errors, 18 warnings |
+| Release build with R8, signature and 16 KB alignment | Built. Signature valid, aligned |
 
 The journeys are:
 
 - First start → sign in → allow → connect → disconnect
 - Refusing the VPN permission, reading why it is needed and trying again
+- Tapping the part of the power button that hangs below the circle
 - Cancelling while connecting: a late result does not switch the app to "connected"
 - Offline, and back online
 - A payment that fails gives nothing, and the second one activates the plan exactly once
@@ -31,7 +32,22 @@ What the unit tests hold on to:
 - An unknown payment result is never called a failure.
 - A subscription link opens that subscription only: no wallet, no orders, no account.
 
-@EMU@
+## On a virtual phone
+
+The signed APK was installed on an Android 8.0 emulator (720 × 1280, no hardware acceleration) and used by hand:
+
+first start → introduction → sign in with `09120000000` → connect → allow → connected, with the notification → servers, store, club and account → the globe → buy a plan on the simulated bank page → close and reopen the app. The account, the new order's coins and the settings were still there, and the crash log stayed empty.
+
+This found six problems that the automatic checks had missed. All are fixed and were seen working in the final APK:
+
+| Problem | Fix |
+|---|---|
+| The release build stopped at its first start: R8 had removed constructors that Room, WorkManager and Glance call by name | Rules in `app/proguard-rules.pro` |
+| Fast typing lost digits | Fields keep the typed text themselves (`rememberTyped`), with a test |
+| The part of the power button below the circle did not answer | It is part of the target now, with a test |
+| Android 8 wrote 100000 instead of 100,000 | The app groups the digits itself, with a test |
+| The keyboard covered the sign-in button on a short phone | Buddy makes himself small while typing |
+| The introduction's title lay over the globe on a short phone | The globe takes the height into account |
 
 ## Not tested
 
