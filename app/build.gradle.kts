@@ -17,8 +17,8 @@ android {
 
     defaultConfig {
         applicationId = "com.balloonvpn.app"
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
     }
 
     // "demo" talks to data-demo. A real product flavour brings its own implementations of the

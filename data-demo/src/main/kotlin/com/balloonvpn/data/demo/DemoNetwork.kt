@@ -108,7 +108,7 @@ class DemoConnectivity(store: DemoStore) : Connectivity {
     override val online: StateFlow<Boolean> = store.online
 }
 
-class DemoDoctor(private val store: DemoStore, private val servers: DemoServers, private val engine: DemoVpnEngine) : ConnectionDoctor {
+class DemoDoctor(private val store: DemoStore, private val servers: DemoServers, private val engine: DemoVpnEngine, private val version: String) : ConnectionDoctor {
     override fun examine(): Flow<DoctorReport> = flow {
         val steps = CheckStep.entries.associateWith { CheckResult.WAITING }.toMutableMap()
         suspend fun check(step: CheckStep, ms: Long = 420, answer: () -> CheckResult): CheckResult {
@@ -160,7 +160,7 @@ class DemoDoctor(private val store: DemoStore, private val servers: DemoServers,
     }
 
     override fun report(report: DoctorReport): String = buildString {
-        appendLine("BalloonVPN ${DemoReleases.VERSION}")
+        appendLine("BalloonVPN $version")
         appendLine("Android API ${android.os.Build.VERSION.SDK_INT}")
         appendLine("mode: ${store.state.value.settings.mode.name.lowercase()}")
         report.steps.forEach { (step, result) -> if (step != CheckStep.ADVICE) appendLine("${step.name.lowercase()}: ${result.name.lowercase()}") }
@@ -222,9 +222,7 @@ class DemoSupport(private val store: DemoStore) : SupportRepository {
     }
 }
 
-class DemoReleases(private val store: DemoStore) : ReleaseRepository {
-    override val currentVersion = VERSION
-
+class DemoReleases(private val store: DemoStore, override val currentVersion: String) : ReleaseRepository {
     override suspend fun check(): Outcome<AppRelease?> = store.request(700) {
         Outcome.Ok(
             if (store.scenario.value.moment != com.balloonvpn.core.domain.DemoMoment.UPDATING) null
@@ -233,10 +231,6 @@ class DemoReleases(private val store: DemoStore) : ReleaseRepository {
                 notes = listOf(LocalText("اتصال سریع‌تر روی اینترنت همراه", "Faster connection on mobile data"), LocalText("سرورهای جدید فنلاند", "New servers in Finland"), LocalText("رفع چند اشکال کوچک", "Several small fixes")),
             ),
         )
-    }
-
-    companion object {
-        const val VERSION = "0.1.0"
     }
 }
 

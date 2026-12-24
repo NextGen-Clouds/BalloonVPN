@@ -1,4 +1,4 @@
-# Test report: version 0.1.0 (demo)
+# Test report: version 0.1.1 (demo)
 
 Everything below was run in a Linux container on the source of this version.
 
@@ -32,13 +32,17 @@ What the unit tests hold on to:
 - An unknown payment result is never called a failure.
 - A subscription link opens that subscription only: no wallet, no orders, no account.
 
-## On a virtual phone
+## On virtual phones
 
-The signed APK was installed on an Android 8.0 emulator (720 × 1280, no hardware acceleration) and used by hand:
+The signed APK of 0.1.0 was installed on an Android 8.0 emulator (720 × 1280) and an Android 16 emulator (720 × 1560), both without hardware acceleration, and used by hand.
+
+On Android 8.0:
 
 first start → introduction → sign in with `09120000000` → connect → allow → connected, with the notification → servers, store, club and account → the globe → buy a plan on the simulated bank page → close and reopen the app. The account, the new order's coins and the settings were still there, and the crash log stayed empty.
 
-This found six problems that the automatic checks had missed. All are fixed and were seen working in the final APK:
+On Android 16: first start → sign in → connect → Android's own question about notifications → the live notification → another tab and the back button. The frosted glass, which needs Android 12 or newer, was drawn. The crash log stayed empty.
+
+This found eight problems that the automatic checks had missed. All are fixed:
 
 | Problem | Fix |
 |---|---|
@@ -48,6 +52,8 @@ This found six problems that the automatic checks had missed. All are fixed and 
 | Android 8 wrote 100000 instead of 100,000 | The app groups the digits itself, with a test |
 | The keyboard covered the sign-in button on a short phone | Buddy makes himself small while typing |
 | The introduction's title lay over the globe on a short phone | The globe takes the height into account |
+| In Persian, a piece of the introduction's next page showed at the edge | Pictures move in the reading direction |
+| Faint stray lines around the globe on Android 16 | The glow is drawn as a square that fades out |
 
 ## Not tested
 

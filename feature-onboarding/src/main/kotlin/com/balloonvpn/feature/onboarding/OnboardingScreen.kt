@@ -38,12 +38,14 @@ import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.balloonvpn.core.designsystem.buddy.Buddy
@@ -78,6 +80,8 @@ fun OnboardingScreen(onDone: () -> Unit) {
     val pages = listOf(R.string.intro_1_title to R.string.intro_1_text, R.string.intro_2_title to R.string.intro_2_text, R.string.intro_3_title to R.string.intro_3_text)
     val last = pager.currentPage == 2
     val slow = Balloon.motion.slow<Float>(420)
+    // pictures run ahead of their page, to the left in English and to the right in Persian
+    val way = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
     BackHandler(pager.currentPage > 0) { scope.launch { pager.animateScrollToPage(pager.currentPage - 1, animationSpec = slow) } }
     Column(Modifier.fillMaxSize().sky(strength = 1.4f).systemBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -94,14 +98,14 @@ fun OnboardingScreen(onDone: () -> Unit) {
                     val side = minOf(maxWidth, maxHeight / 1.38f, 460.dp)
                     Box(Modifier.size(side).graphicsLayer { val s = 1f - .16f * abs(offset); scaleX = s; scaleY = s }, contentAlignment = Alignment.Center) {
                         when (page) {
-                            0 -> World(side, offset, live)
-                            1 -> Paths(side, offset, live)
-                            else -> Treasure(side, offset, last)
+                            0 -> World(side, offset * way, live)
+                            1 -> Paths(side, offset * way, live)
+                            else -> Treasure(side, offset * way, last)
                         }
                     }
                 }
                 Column(
-                    Modifier.fillMaxWidth().padding(horizontal = 28.dp).heightIn(min = 104.dp).graphicsLayer { alpha = 1f - 1.4f * abs(offset); translationX = offset * -60.dp.toPx() },
+                    Modifier.fillMaxWidth().padding(horizontal = 28.dp).heightIn(min = 104.dp).graphicsLayer { alpha = 1f - 1.4f * abs(offset); translationX = offset * way * -60.dp.toPx() },
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(stringResource(pages[page].first), Modifier.semantics { heading() }, style = Balloon.type.title.copy(fontSize = 26.sp), textAlign = TextAlign.Center)

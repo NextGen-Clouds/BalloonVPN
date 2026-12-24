@@ -145,13 +145,16 @@ object DemoModule {
 
     @Provides
     @Singleton
-    fun releases(store: DemoStore): ReleaseRepository = DemoReleases(store)
+    fun releases(@ApplicationContext context: Context, store: DemoStore): ReleaseRepository = DemoReleases(store, context.version)
 
     @Provides
     @Singleton
-    fun doctor(store: DemoStore, servers: DemoServers, engine: DemoVpnEngine): ConnectionDoctor = DemoDoctor(store, servers, engine)
+    fun doctor(@ApplicationContext context: Context, store: DemoStore, servers: DemoServers, engine: DemoVpnEngine): ConnectionDoctor = DemoDoctor(store, servers, engine, context.version)
 
     @Provides
     @Singleton
     fun controls(store: DemoStore, shop: DemoShop, engine: DemoVpnEngine, lock: AppLock): DemoControls = DemoSwitches(store, shop, engine, lock)
 }
+
+/** The version of the installed app, without the "-demo" at its end. */
+private val Context.version: String get() = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty().substringBefore('-')

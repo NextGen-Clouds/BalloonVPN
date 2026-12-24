@@ -21,6 +21,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -211,8 +212,9 @@ fun Globe(
         val r = min(size.width, size.height) * radius * state.zoom
         val mid = center
         val turn = Turn(state.lat, state.lon)
-        // air around the earth
-        drawCircle(Brush.radialGradient(.70f to Color.Transparent, .80f to c.primary.copy(alpha = if (c.dark) .30f else .22f), 1f to Color.Transparent, center = mid, radius = r * 1.24f), r * 1.24f, mid)
+        // air around the earth: it fades out by itself, so a square will do
+        val air = r * 1.24f
+        drawRect(Brush.radialGradient(.70f to Color.Transparent, .80f to c.primary.copy(alpha = if (c.dark) .30f else .22f), 1f to Color.Transparent, center = mid, radius = air), mid - Offset(air, air), Size(air * 2, air * 2))
         drawCircle(
             Brush.radialGradient(
                 if (c.dark) listOf(Color(0xFF1B3275), Color(0xFF0D1838), Color(0xFF070B18)) else listOf(Color(0xFF3C66C8), Color(0xFF1D3A86), Color(0xFF13265C)),

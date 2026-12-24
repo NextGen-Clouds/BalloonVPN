@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (demo)
+
+- Introduction in Persian: the pictures move in the right direction, and the next page no longer shows at the edge
+- The glow around the globe has no stray lines
+
 ## 0.1.0 (demo)
 
 The first version to install. The complete interface with made-up data: no real connection, payment or sign-in.
